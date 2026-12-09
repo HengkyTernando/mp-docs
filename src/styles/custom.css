@@ -92,6 +92,7 @@ html {
 	color-scheme: dark;
 	scrollbar-width: thin;
 	scrollbar-color: var(--border-strong) transparent;
+	overflow-x: clip;
 }
 
 body {
@@ -100,6 +101,15 @@ body {
 	line-height: 1.6;
 	background-color: var(--bg-base);
 	color: var(--text-secondary);
+	overflow-x: clip;
+}
+
+.main-frame,
+.main-pane,
+.content-panel,
+.sl-container {
+	min-width: 0;
+	max-width: 100%;
 }
 
 ::selection {
@@ -340,6 +350,16 @@ starlight-menu-button + #starlight__sidebar {
 	background-color: var(--bg-surface);
 }
 
+@media (max-width: 55.999rem) {
+	.main-frame {
+		padding-bottom: calc(64px + env(safe-area-inset-bottom));
+	}
+
+	nav.sidebar .sidebar-content {
+		padding-bottom: calc(76px + env(safe-area-inset-bottom));
+	}
+}
+
 /* ==========================================================================
    Right Table of Contents (Desktop) — Monochrome, No Accent
    ========================================================================== */
@@ -568,6 +588,7 @@ site-search mark {
 
 /* Tables */
 .sl-markdown-content table {
+	display: table;
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
@@ -576,6 +597,18 @@ site-search mark {
 	overflow: hidden;
 	background-color: var(--bg-surface);
 	font-size: 14px;
+}
+
+@media (max-width: 40rem) {
+	.sl-markdown-content table {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+.expressive-code,
+.sl-markdown-content pre {
+	max-width: 100%;
 }
 
 .sl-markdown-content th {

@@ -26,9 +26,14 @@ const navLinks = [
 		active: pathname.startsWith('/features/'),
 	},
 	{
+		label: 'Releases',
+		href: '/project/releases/',
+		active: pathname.startsWith('/project/releases'),
+	},
+	{
 		label: 'Changelog',
 		href: '/project/changelog/',
-		active: pathname.startsWith('/project/'),
+		active: pathname.startsWith('/project/') && !pathname.startsWith('/project/releases'),
 	},
 ];
 ---

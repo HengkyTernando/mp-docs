@@ -120,6 +120,7 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			components: {
 				Header: './src/components/Header.astro',
+				PageFrame: './src/components/PageFrame.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/EmptyThemeSelect.astro',
 			},
@@ -174,6 +175,7 @@ export default defineConfig({
 					label: 'Project',
 					collapsed: true,
 					items: [
+						{ label: 'Releases', slug: 'project/releases' },
 						{ label: 'Changelog', slug: 'project/changelog' },
 						{ label: 'Roadmap', slug: 'project/roadmap' },
 						{ label: 'Contributing', slug: 'project/contributing' },

@@ -1,0 +1,70 @@
+---
+title: Releases
+description: Download official Android APK builds and release details for Mp — Offline Music Player.
+---
+
+import { Icon } from 'astro-icon/components';
+import StatusBadge from '../../../components/StatusBadge.astro';
+
+Download installable Android builds for **Mp — Offline Music Player**. Every APK runs completely offline without tracking, accounts, or `INTERNET` permission.
+
+<div class="mp-card" style="margin-block: 20px;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <h2 style="margin: 0; font-size: 1.35rem;">v1.0.0</h2>
+      <StatusBadge status="done" label="Latest" />
+    </div>
+    <span style="font-size: 13px; color: var(--text-muted); font-family: var(--font-mono);">com.mp.musicplayer</span>
+  </div>
+
+  <p style="margin: 0 0 16px; color: var(--text-secondary);">
+    Initial release for Android 8.0+ (API 26–35) featuring Home, Library tabs, Mix playlists, local Search, Media3 playback with volume slider, and Synced Lyrics.
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a
+      href="https://github.com/HengkyTernando/Mp/releases"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mp-btn mp-btn-primary"
+    >
+      <Icon name="lucide:download" style="width: 15px; height: 15px; color: #ffffff;" aria-hidden="true" />
+      <span>Download on GitHub Releases</span>
+    </a>
+    <a
+      href="https://github.com/HengkyTernando/Mp/raw/main/app-debug.apk"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mp-btn mp-btn-secondary"
+    >
+      <Icon name="lucide:package" style="width: 15px; height: 15px; color: #ffffff;" aria-hidden="true" />
+      <span>Direct Debug APK</span>
+    </a>
+  </div>
+</div>
+
+## Build Details
+
+| Property | Value |
+| --- | --- |
+| **Version** | `1.0.0` (`versionCode 1`) |
+| **Application ID** | `com.mp.musicplayer` |
+| **Min SDK** | `26` (Android 8.0 Oreo) |
+| **Target / Compile SDK** | `35` (Android 15) |
+| **Status** | <StatusBadge status="done" label="Available" /> |
+
+## Highlights in v1.0.0
+
+- **Home & Library**: Recently Played list, Albums grid, and Library filter chips (`Songs`, `Albums`, `Artists`, `Playlists`) synced with Android `MediaStore`.
+- **Media3 Audio Engine**: Gapless `ExoPlayer` playback with `DefaultAudioSink` float output, built-in volume slider, and active output indicator (`Phone Speaker`).
+- **Synced Lyrics Overlay**: Time-synced lyrics highlighting the active line over a blurred artwork backdrop with compact header controls.
+- **Mix & Offline Search**: Custom local playlists (`+ Create Mix`) persisted in Room alongside instant offline Search across songs, artists, and albums.
+
+:::tip[First-time sideloading?]
+Follow the [Installation guide](/getting-started/installation/) to enable unknown app installs and grant audio read access on first launch.
+:::
+
+## Next Steps
+
+- Review detailed version notes in the [Changelog](/project/changelog/).
+- Compile an APK locally via [Build from Source](/getting-started/build-from-source/).
