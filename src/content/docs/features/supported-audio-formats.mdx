@@ -1,0 +1,39 @@
+---
+title: Supported Audio Formats
+description: Audio containers, lossless codecs, and hi-res PCM capabilities supported by Mp via Media3.
+---
+
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+Because Mp delegates decoding and audio rendering to **Jetpack Media3 ExoPlayer** alongside Android's native `MediaCodec` pipeline, it plays virtually every mainstream lossy and lossless audio format stored on Android devices.
+
+## Supported Format Matrix
+
+| Format / Extension | Codec | Type | Support |
+| --- | --- | --- | --- |
+| `.mp3` | MPEG-1/2 Audio Layer III | Lossy | ✅ Full |
+| `.flac` | Free Lossless Audio Codec | Lossless (up to 24-bit/192 kHz) | ✅ Full |
+| `.m4a` / `.mp4` / `.aac` | AAC-LC / HE-AAC | Lossy | ✅ Full |
+| `.ogg` | Ogg Vorbis | Lossy | ✅ Full |
+| `.opus` | Opus in Ogg / Matroska | Lossy (high efficiency) | ✅ Full |
+| `.wav` | Linear PCM | Uncompressed | ✅ Full |
+| `.m4a` (ALAC) | Apple Lossless | Lossless | ⚠️ Device `MediaCodec` dependent |
+| `.amr` / `.3gp` | AMR-NB / AMR-WB | Voice | ✅ Supported if indexed |
+
+## How to Use It
+
+1. Copy your audio files (for example, `.flac` albums or `.mp3` tracks) into your device's `/Music` directory or microSD card.
+2. Trigger a library refresh from **Settings → Library → Rescan** if Android's media scanner hasn't picked up newly transferred files yet.
+3. Play any supported file directly from **Songs** or **Folders**.
+
+{/* TODO: Replace with real Android screenshot showing hi-res audio format metadata */}
+
+<ScreenshotPlaceholder
+  src="/screenshots/albums-grid.svg"
+  alt="Mp Albums and FLAC folder browser placeholder"
+  caption="Folder and album view indexing FLAC and compressed audio files (placeholder)"
+/>
+
+:::note[Technical Note]
+Mp configures Media3's `DefaultAudioSink` with `setEnableFloatOutput(true)` so high-bit-depth PCM streams (such as 24-bit FLAC) preserve floating-point headroom through the Android audio mixer when supported by the device DAC or USB-C dongle.
+:::

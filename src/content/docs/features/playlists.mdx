@@ -1,0 +1,34 @@
+---
+title: Playlists
+description: Create, edit, and organize local playlists stored privately on your device with Room.
+---
+
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+Mp's **Playlists** feature lets you curate custom mixes, workout sets, and album compilations entirely offline—stored directly in your device's local Room SQLite database.
+
+## What It Does
+
+- **Unlimited Custom Playlists**: Create named playlists for moods, genres, or lossless FLAC collections.
+- **Quick Favorites**: Heart any track from Now Playing or the Library to collect favorites in one tap.
+- **Track Management**: Add single tracks or whole albums, reorder songs within a playlist, rename playlists, or remove entries without deleting the underlying audio files.
+- **Zero File Mutation**: Removing a song from a playlist only deletes the database relation; your `.mp3` or `.flac` file on storage stays untouched.
+
+## How to Use It
+
+1. Navigate to the **Playlists** tab and tap **+ New** to create a playlist with a custom name.
+2. Tap **Add Songs** inside the playlist view, or use the `⋮` menu on any track in your Library and select **Add to Playlist**.
+3. Open a playlist to play it sequentially, shuffle it, or drag tracks into a custom order.
+4. Tap the playlist header menu to **Rename** or **Delete** the playlist.
+
+{/* TODO: Replace with real Android screenshot of the Playlists screen */}
+
+<ScreenshotPlaceholder
+  src="/screenshots/playlists.svg"
+  alt="Mp Playlists list screen placeholder"
+  caption="Local playlists stored in Room database (placeholder)"
+/>
+
+:::note[Technical Note]
+Playlists are modeled in Room using `PlaylistEntity` and a normalized `PlaylistTrackCrossRef` junction table with `position` indexing, enabling atomic reordering transactions and reactive `Flow<List<PlaylistWithTracks>>` queries.
+:::

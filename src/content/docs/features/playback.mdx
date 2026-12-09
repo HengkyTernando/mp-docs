@@ -1,0 +1,34 @@
+---
+title: Playback
+description: High-reliability offline audio playback powered by Jetpack Media3 ExoPlayer and MediaSessionService.
+---
+
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+Mp's playback engine is built on **Jetpack Media3 (ExoPlayer)** to deliver gapless transitions, low-latency seeking, and reliable background playback when your screen is locked or while switching apps.
+
+## What It Does
+
+- **Gapless Playback**: Plays consecutive album tracks seamlessly without audible gaps between track boundaries.
+- **Background Foreground Service**: Continues playing via a dedicated `MediaSessionService` with rich lock-screen controls and Android notification media actions.
+- **Audio Focus & Hardware Routing**: Automatically pauses or ducks when receiving phone calls, navigation prompts, or unplugging wired/Bluetooth headphones.
+- **Playback Controls**: Supports Shuffle, Repeat (Off / All / One), and playback speed adjustments without audio pitch distortion.
+
+## How to Use It
+
+1. Tap any track in your Library, Folder view, or Playlist to begin playback.
+2. Use the persistent **Mini-Player** anchored above the bottom bar to pause, resume, or skip tracks from anywhere in the app.
+3. Tap the Mini-Player to expand the full **Now Playing** screen for scrubbing, repeat/shuffle toggles, and hardware volume or Bluetooth controls.
+4. Control playback from your lock screen, quick settings media tile, or Bluetooth headset buttons even when Mp is minimized.
+
+{/* TODO: Replace with real Android screenshot of Media3 Now Playing controls */}
+
+<ScreenshotPlaceholder
+  src="/screenshots/now-playing.svg"
+  alt="Mp Media3 playback screen placeholder"
+  caption="Now Playing screen with Media3 transport controls and scrubber (placeholder)"
+/>
+
+:::note[Technical Note]
+Uses Media3 `ExoPlayer` with `DefaultAudioSink` and `enableFloatOutput` for hi-res audio, paired with `AudioAttributes` (`USAGE_MEDIA`, `CONTENT_TYPE_MUSIC`) and `handleAudioFocus = true` inside a foreground `MediaSessionService`.
+:::

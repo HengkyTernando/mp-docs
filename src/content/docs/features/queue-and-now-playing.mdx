@@ -1,0 +1,34 @@
+---
+title: Queue & Now Playing
+description: Manage your active listening queue, drag to reorder tracks, and control playback from Now Playing.
+---
+
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+The **Queue & Now Playing** experience connects your active listening session with flexible, on-the-fly queue editing so you never lose your place while exploring your library.
+
+## What It Does
+
+- **Dynamic Playing Queue**: Automatically builds a queue from the current song list, album, folder, or playlist you started playing from.
+- **Play Next & Add to Queue**: Insert tracks right after the currently playing song or append them to the end of the session.
+- **Drag-to-Reorder & Swipe-to-Remove**: Reorganize upcoming songs directly in the Queue bottom sheet without editing saved playlists.
+- **Now Playing Surface**: Full-screen Jetpack Compose view featuring high-resolution album artwork, interactive seek bar with monospace timestamps, and active queue counter.
+
+## How to Use It
+
+1. Tap the **Mini-Player** at the bottom of the screen to open **Now Playing**.
+2. Tap the **Queue** button (or swipe up on the queue pill) to open the Playing Queue sheet.
+3. Press and hold the drag handle (`☰`) next to any upcoming track to reorder it, or swipe to remove it from the current queue.
+4. From any song list, open the track overflow menu (`⋮`) and select **Play Next** or **Add to Queue** without interrupting the current song.
+
+{/* TODO: Replace with real Android screenshot of the Queue bottom sheet */}
+
+<ScreenshotPlaceholder
+  src="/screenshots/queue-sheet.svg"
+  alt="Mp Playing Queue bottom sheet placeholder"
+  caption="Playing Queue sheet with drag handles and current track highlight (placeholder)"
+/>
+
+:::note[Technical Note]
+Queue mutations dispatch commands through `MediaController` (`addMediaItem`, `moveMediaItem`, `removeMediaItem`) so the `ExoPlayer` timeline inside `PlaybackService` remains the single source of truth across UI recompositions and process restarts.
+:::

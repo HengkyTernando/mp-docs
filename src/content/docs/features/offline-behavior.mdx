@@ -1,0 +1,32 @@
+---
+title: Offline Behavior
+description: Why Mp requires zero internet connectivity, zero accounts, and keeps all metadata local.
+---
+
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+Mp is built from the ground up as an **offline-only** audio player. There is no "offline mode" toggle because every single feature works without Wi-Fi or mobile data at all times.
+
+## What It Does
+
+- **No `INTERNET` Permission**: Mp's Android manifest omits `android.permission.INTERNET` entirely, guaranteeing at the OS level that the app cannot send or receive network packets.
+- **Embedded Tag & Artwork Parsing**: Song titles, artists, album names, track numbers, and cover art are read directly from local file tags (`ID3v2`, `Vorbis Comments`, `MP4 atoms`) and Android's `MediaStore`.
+- **Resilient Anywhere**: Designed for flights, underground commutes, rural hikes, and dedicated offline DAPs (Digital Audio Players) running Android 8.0+.
+
+## How to Use It
+
+1. Transfer your music library onto internal storage or an SD card over USB, ADB, or a local file manager.
+2. Enable **Airplane Mode** or disconnect from Wi-Fi—Mp's library browsing, search, playlist creation, and palette extraction continue running at full speed.
+3. Keep album artwork embedded inside your audio files (or place a `cover.jpg` / `folder.jpg` inside the album directory) so Android's `MediaStore` displays crisp artwork offline.
+
+{/* TODO: Replace with real Android screenshot demonstrating offline library playback */}
+
+<ScreenshotPlaceholder
+  src="/screenshots/now-playing.svg"
+  alt="Mp offline playback screen placeholder"
+  caption="100% offline playback with embedded artwork and local metadata (placeholder)"
+/>
+
+:::note[Technical Note]
+Album cover art is loaded locally by **Coil** from `content://media/external/audio/albumart/<albumId>` URIs and cached on `context.cacheDir`. No remote cover-art scrapers or lyrics APIs are queried.
+:::
