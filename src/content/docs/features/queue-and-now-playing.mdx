@@ -1,34 +1,32 @@
 ---
 title: Queue & Now Playing
-description: Manage your active listening queue, drag to reorder tracks, and control playback from Now Playing.
+description: Explore the Now Playing interface, synced lyrics view, active audio route indicator, and playback queue.
 ---
 
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
-The **Queue & Now Playing** experience connects your active listening session with flexible, on-the-fly queue editing so you never lose your place while exploring your library.
+The **Now Playing** surface pairs tactile playback controls with a **Synced Lyrics** overlay and active queue context so you can follow along or adjust your listening session without leaving the player.
 
 ## What It Does
 
-- **Dynamic Playing Queue**: Automatically builds a queue from the current song list, album, folder, or playlist you started playing from.
-- **Play Next & Add to Queue**: Insert tracks right after the currently playing song or append them to the end of the session.
-- **Drag-to-Reorder & Swipe-to-Remove**: Reorganize upcoming songs directly in the Queue bottom sheet without editing saved playlists.
-- **Now Playing Surface**: Full-screen Jetpack Compose view featuring high-resolution album artwork, interactive seek bar with monospace timestamps, and active queue counter.
+- **Blurred Artwork Backdrop**: Adapts the Now Playing background directly from the current track's album cover.
+- **Synced Lyrics View**: Tap the quotes button at the bottom pill to display time-synced lyrics, highlighting the current line in crisp white while softly blurring upcoming lines.
+- **Compact Lyrics Header**: Keeps album art, song title, artist, `+` (Add to Mix), Favorite star, overflow menu (`⋮`), and collapse chevron accessible while reading lyrics.
+- **Audio Output & Playback Controls**: Shows the active playback device (`Phone Speaker` or connected headset) alongside a dedicated volume slider and timeline scrubber.
 
 ## How to Use It
 
-1. Tap the **Mini-Player** at the bottom of the screen to open **Now Playing**.
-2. Tap the **Queue** button (or swipe up on the queue pill) to open the Playing Queue sheet.
-3. Press and hold the drag handle (`☰`) next to any upcoming track to reorder it, or swipe to remove it from the current queue.
-4. From any song list, open the track overflow menu (`⋮`) and select **Play Next** or **Add to Queue** without interrupting the current song.
-
-{/* TODO: Replace with real Android screenshot of the Queue bottom sheet */}
+1. Tap the floating **Mini-Player** at the bottom of **Home**, **Library**, or **Mix** to expand **Now Playing**.
+2. Tap the **Quotes** icon in the bottom pill (`Headphones | Quotes`) to toggle the **Synced Lyrics** view.
+3. Tap the **+** button next to the song title to add the current track to a Mix, or tap the **Star** icon to favorite it.
+4. Drag the top handle or tap the collapse chevron to return to your library while music continues playing.
 
 <ScreenshotPlaceholder
-  src="/screenshots/queue-sheet.svg"
-  alt="Mp Playing Queue bottom sheet placeholder"
-  caption="Playing Queue sheet with drag handles and current track highlight (placeholder)"
+  src="/screenshots/lyrics.png"
+  alt="Mp Synced Lyrics overlay highlighting the active lyric line over blurred album artwork"
+  caption="Synced Lyrics overlay with active line highlight and compact header controls"
 />
 
 :::note[Technical Note]
-Queue mutations dispatch commands through `MediaController` (`addMediaItem`, `moveMediaItem`, `removeMediaItem`) so the `ExoPlayer` timeline inside `PlaybackService` remains the single source of truth across UI recompositions and process restarts.
+Playback state and queue timeline mutations dispatch through `MediaController` (`addMediaItem`, `moveMediaItem`, `removeMediaItem`) so the `ExoPlayer` timeline inside `PlaybackService` remains the single source of truth across UI recompositions and process restarts.
 :::

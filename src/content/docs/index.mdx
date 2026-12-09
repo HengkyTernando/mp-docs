@@ -17,8 +17,6 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Preview
 
-{/* TODO: Replace placeholder SVG screenshots with real Android app screenshots */}
-
 <ScreenshotShowcase />
 
 ## Why Mp?
@@ -26,32 +24,32 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <FeatureGrid columns={3}>
   <FeatureCard
     icon="lucide:hard-drive"
-    title="Offline-First Library"
-    description="Indexes songs, albums, artists, genres, and folders directly from your Android MediaStore without needing a cloud account."
+    title="Home & Offline Library"
+    description="Browse Recently Played tracks, Albums, Songs, Artists, and Playlists directly from Android MediaStore with instant local search."
     href="/features/library/"
   />
   <FeatureCard
     icon="lucide:disc-3"
     title="Media3 Hi-Res Playback"
-    description="Powered by Jetpack Media3 ExoPlayer with DefaultAudioSink float output, gapless transitions, and background media controls."
+    description="Powered by Jetpack Media3 ExoPlayer with DefaultAudioSink float output, built-in volume slider, and audio output indicator."
     href="/features/playback/"
   />
   <FeatureCard
-    icon="lucide:list-music"
-    title="Queue & Now Playing"
-    description="Drag-to-reorder playback queue, Play Next insertion, and a responsive Now Playing sheet synced via MediaController."
+    icon="lucide:captions"
+    title="Now Playing & Synced Lyrics"
+    description="Blurred album-art Now Playing screen with compact header controls and a real-time synced lyrics view."
     href="/features/queue-and-now-playing/"
   />
   <FeatureCard
     icon="lucide:folder-heart"
-    title="Local Playlists"
-    description="Create, rename, and organize custom playlists stored locally in Room with zero cloud sync dependency."
+    title="Mix & Local Playlists"
+    description="Build custom mixes from the Mix tab (+ Create Mix) and star favorites stored privately in a local Room database."
     href="/features/playlists/"
   />
   <FeatureCard
     icon="lucide:palette"
-    title="Dynamic Palette & Haze UI"
-    description="Material 3 dark surfaces enhanced with subtle Haze glassmorphism and album-art accents extracted via AndroidX Palette."
+    title="Dynamic Palette & Blur UI"
+    description="Floating pill navigation, glassmorphic Mini-Player, and blurred Now Playing artwork accents extracted via AndroidX Palette."
     href="/features/theme-and-ui/"
   />
   <FeatureCard
@@ -63,7 +61,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
   <FeatureCard
     icon="lucide:shield-check"
     title="Zero Tracking & Privacy"
-    description="No analytics, no telemetry, and no network accounts. Your listening history stays strictly on your device."
+    description="No analytics, no telemetry, and no network accounts. Search and playback stay strictly offline on your device."
     href="/features/offline-behavior/"
   />
   <FeatureCard

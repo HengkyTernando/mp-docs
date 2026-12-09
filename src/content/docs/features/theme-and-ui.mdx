@@ -1,34 +1,31 @@
 ---
 title: Theme & UI
-description: Material 3 dark design enhanced with Haze glassmorphism and dynamic AndroidX Palette color extraction.
+description: Material 3 dark design enhanced with blurred artwork backdrops, floating pill navigation, and AndroidX Palette accents.
 ---
 
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
-Mp blends Google's **Material Design 3** surface hierarchy with subtle **Haze** glassmorphism and dynamic color accents extracted locally from the album artwork of the active track.
+Mp blends Google's **Material Design 3** dark surface hierarchy with floating pill navigation, blurred album-art Now Playing backdrops, and subtle dynamic accents extracted locally from the active track.
 
 ## What It Does
 
-- **Material 3 Dark Surfaces**: Uses deep blue-tinted slate surfaces instead of harsh pure black, reducing eye strain while keeping high contrast for track titles and controls.
-- **Haze Glassmorphism**: Applies real-time translucent blur behind the Mini-Player, bottom navigation bar, and Now Playing overlays.
-- **Dynamic Palette Accents**: Extracts dominant and vibrant color swatches from the current song's embedded album art to subtly tint progress bars, play buttons, and background glows.
-- **Performance Toggle**: Lets you scale back blur effects on older devices to prioritize battery life and 60/120 Hz scroll smoothness.
+- **Low-Glare Dark Surfaces**: Uses deep slate dark surfaces instead of harsh pure black, reducing eye strain while keeping high contrast for track titles and album covers.
+- **Floating Pill Navigation & Mini-Player**: Anchors a translucent pill dock (**Home**, **Mix**, **Library**) alongside a circular **Search** button and a floating **Mini-Player** with a thin progress bar along its bottom edge.
+- **Blurred Artwork Backdrops**: Applies soft background blur behind the **Now Playing** and **Synced Lyrics** screens so album colors anchor the mood without distracting from controls.
+- **Dynamic Palette Accents**: Extracts dominant and muted tonal accents from embedded album art to tint buttons, chips, and active pills.
 
 ## How to Use It
 
-1. Open **Settings → Appearance** inside Mp.
-2. Toggle **Dynamic Artwork Colors** to switch between album-derived accents and Mp's default cyan accent.
-3. Adjust or disable **Glassmorphism (Haze Blur)** if you prefer flat Material 3 surfaces or want lower GPU overhead on budget hardware.
-4. Play any album with cover art and expand **Now Playing** to see the accent palette transition smoothly.
-
-{/* TODO: Replace with real Android screenshot of Theme and Haze UI settings */}
+1. Browse **Home** and **Library** to see the floating pill dock, filter chips, and Mini-Player progress indicator in action.
+2. Play any track with embedded cover art and open **Now Playing** to see the blurred artwork backdrop adapt to the album's color palette.
+3. Open **Synced Lyrics** to experience focus blur that keeps the active lyric line sharp while receding upcoming lines.
 
 <ScreenshotPlaceholder
-  src="/screenshots/theme-haze.svg"
-  alt="Mp Theme and Haze glassmorphism placeholder"
-  caption="Appearance settings showing Dynamic Palette swatches and Haze blur toggle (placeholder)"
+  src="/screenshots/home.jpg"
+  alt="Mp Home screen showing Recently Played list, Albums grid, floating Mini-Player, and pill navigation bar"
+  caption="Home screen with Recently Played tracks, Albums grid, floating Mini-Player, and pill dock"
 />
 
 :::note[Technical Note]
-Glassmorphism surfaces are rendered via Chris Banes' **Haze** Compose modifier (`HazeState` + `hazeChild`), while album art swatches are computed off the main thread using `Palette.from(bitmap).generate()` on `Dispatchers.Default` and cached per `albumId`.
+Blur surfaces and Now Playing backdrops are composed in Jetpack Compose (`RenderEffect` / Haze blur modifiers), while album art swatches are computed off the main thread using `Palette.from(bitmap).generate()` on `Dispatchers.Default` and cached per `albumId`.
 :::

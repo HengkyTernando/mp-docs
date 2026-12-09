@@ -1,20 +1,31 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 interface Props {
-	status: 'done' | 'in-progress' | 'planned';
+	status: 'done' | 'in-progress' | 'planned' | 'warning';
 	label?: string;
 }
 
 const { status, label } = Astro.props;
 
 const defaultLabels: Record<Props['status'], string> = {
-	done: '✅ Done',
-	'in-progress': '🚧 In Progress',
-	planned: '📋 Planned',
+	done: 'Done',
+	'in-progress': 'In Progress',
+	planned: 'Planned',
+	warning: 'Partial',
+};
+
+const iconNames: Record<Props['status'], string> = {
+	done: 'lucide:check',
+	'in-progress': 'lucide:clock',
+	planned: 'lucide:circle-dot',
+	warning: 'lucide:alert-triangle',
 };
 ---
 
 <span class:list={['mp-status-badge', `mp-status-${status}`]}>
-	{label ?? defaultLabels[status]}
+	<Icon name={iconNames[status]} class="mp-status-icon" aria-hidden="true" />
+	<span>{label ?? defaultLabels[status]}</span>
 </span>
 
 <style>
@@ -30,13 +41,21 @@ const defaultLabels: Record<Props['status'], string> = {
 		border: 1px solid var(--border-subtle);
 	}
 
+	.mp-status-icon {
+		width: 0.8rem;
+		height: 0.8rem;
+		color: #ffffff;
+		flex-shrink: 0;
+	}
+
 	.mp-status-done {
 		background-color: rgba(76, 183, 130, 0.15);
 		border-color: rgba(76, 183, 130, 0.3);
 		color: var(--success);
 	}
 
-	.mp-status-in-progress {
+	.mp-status-in-progress,
+	.mp-status-warning {
 		background-color: rgba(242, 201, 76, 0.15);
 		border-color: rgba(242, 201, 76, 0.3);
 		color: var(--warning);

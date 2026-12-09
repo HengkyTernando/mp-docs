@@ -1,45 +1,43 @@
 ---
-// TODO: Replace SVG placeholder paths below with real Android app screenshots in /public/screenshots/
 const screenshots = [
 	{
-		src: '/screenshots/now-playing.svg',
-		alt: 'Mp Now Playing screen placeholder mockup',
-		caption: 'Now Playing — Media3 playback & scrubber',
+		src: '/screenshots/home.jpg',
+		alt: 'Mp Home screen showing Recently Played tracks, Albums grid, and Mini-Player',
+		caption: 'Home — Recently Played, Albums & floating Mini-Player',
 	},
 	{
-		src: '/screenshots/library-songs.svg',
-		alt: 'Mp Library Songs list placeholder mockup',
-		caption: 'Library — Instant local search & mini-player',
+		src: '/screenshots/library.jpg',
+		alt: 'Mp Library screen with Songs, Albums, Artists, and Playlists filter chips',
+		caption: 'Library — Songs, Albums, Artists & Playlists tabs',
 	},
 	{
-		src: '/screenshots/albums-grid.svg',
-		alt: 'Mp Albums grid and folder browser placeholder mockup',
-		caption: 'Albums & Folders — Clean MediaStore indexing',
+		src: '/screenshots/now-playing.jpg',
+		alt: 'Mp Now Playing screen with blurred cover art, scrubber, volume slider, and Phone Speaker pill',
+		caption: 'Now Playing — Blurred cover art, volume slider & output pill',
 	},
 	{
-		src: '/screenshots/playlists.svg',
-		alt: 'Mp Playlists screen placeholder mockup',
-		caption: 'Playlists — Local Room DB collections',
+		src: '/screenshots/lyrics.png',
+		alt: 'Mp Synced Lyrics overlay highlighting the active lyric line with blurred upcoming lines',
+		caption: 'Synced Lyrics — Active line focus & compact player header',
 	},
 	{
-		src: '/screenshots/theme-haze.svg',
-		alt: 'Mp Theme and Haze glassmorphism settings placeholder mockup',
-		caption: 'Theme & UI — Dynamic Palette & Haze blur',
+		src: '/screenshots/mix.jpg',
+		alt: 'Mp Mix screen displaying custom playlists and Create Mix button',
+		caption: 'Mix — Custom local playlists & + Create Mix',
 	},
 	{
-		src: '/screenshots/queue-sheet.svg',
-		alt: 'Mp Playing Queue bottom sheet placeholder mockup',
-		caption: 'Queue — Drag-to-reorder playback queue',
+		src: '/screenshots/search.jpg',
+		alt: 'Mp Search screen for finding local songs, artists, or albums on device',
+		caption: 'Search — Instant offline lookup across local audio',
 	},
 ];
 ---
 
-{/* TODO: Replace placeholder screenshots with captured device PNG/WebP screenshots */}
 <div class="mp-shot-grid">
 	{
 		screenshots.map((shot) => (
 			<figure class="mp-card mp-shot-card">
-				<img src={shot.src} alt={shot.alt} loading="lazy" width="320" height="640" />
+				<img src={shot.src} alt={shot.alt} loading="lazy" width="450" height="1000" />
 				<figcaption>{shot.caption}</figcaption>
 			</figure>
 		))
@@ -68,9 +66,9 @@ const screenshots = [
 
 	.mp-shot-card img {
 		width: 100%;
-		max-width: 210px;
+		max-width: 220px;
 		height: auto;
-		border-radius: 6px;
+		border-radius: 10px;
 		border: 1px solid var(--border-subtle);
 		box-shadow: none;
 	}

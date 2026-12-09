@@ -8,9 +8,8 @@ interface Props {
 const { src, alt, caption } = Astro.props;
 ---
 
-{/* TODO: Replace placeholder mockup SVG with real Android app screenshot */}
 <figure class="mp-card mp-shot-single">
-	<img src={src} alt={alt} loading="lazy" width="320" height="640" />
+	<img src={src} alt={alt} loading="lazy" width="450" height="1000" />
 	<figcaption>{caption}</figcaption>
 </figure>
 
@@ -30,9 +29,9 @@ const { src, alt, caption } = Astro.props;
 
 	.mp-shot-single img {
 		width: 100%;
-		max-width: 230px;
+		max-width: 240px;
 		height: auto;
-		border-radius: 6px;
+		border-radius: 10px;
 		border: 1px solid var(--border-subtle);
 		box-shadow: none;
 	}

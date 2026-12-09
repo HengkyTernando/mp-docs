@@ -11,22 +11,20 @@ Mp's playback engine is built on **Jetpack Media3 (ExoPlayer)** to deliver gaple
 
 - **Gapless Playback**: Plays consecutive album tracks seamlessly without audible gaps between track boundaries.
 - **Background Foreground Service**: Continues playing via a dedicated `MediaSessionService` with rich lock-screen controls and Android notification media actions.
-- **Audio Focus & Hardware Routing**: Automatically pauses or ducks when receiving phone calls, navigation prompts, or unplugging wired/Bluetooth headphones.
-- **Playback Controls**: Supports Shuffle, Repeat (Off / All / One), and playback speed adjustments without audio pitch distortion.
+- **Audio Focus & Hardware Routing**: Automatically pauses or ducks when receiving phone calls, navigation prompts, or unplugging wired or Bluetooth headphones, while displaying the active route (such as **Phone Speaker**).
+- **Full Transport & Volume Controls**: Includes Shuffle, Previous, Play/Pause, Next, Repeat (Off / All / One), scrubber with elapsed/remaining timestamps, and an integrated volume slider.
 
 ## How to Use It
 
-1. Tap any track in your Library, Folder view, or Playlist to begin playback.
-2. Use the persistent **Mini-Player** anchored above the bottom bar to pause, resume, or skip tracks from anywhere in the app.
-3. Tap the Mini-Player to expand the full **Now Playing** screen for scrubbing, repeat/shuffle toggles, and hardware volume or Bluetooth controls.
+1. Tap any track in **Home**, **Library**, **Mix**, or **Search** to begin playback.
+2. Use the floating **Mini-Player** above the navigation bar to pause, resume, or skip to the next track from anywhere in the app.
+3. Tap the Mini-Player to expand the full **Now Playing** screen for scrubbing, volume adjustment, quick Mix addition (`+`), Favorite starring, and Shuffle/Repeat toggles.
 4. Control playback from your lock screen, quick settings media tile, or Bluetooth headset buttons even when Mp is minimized.
 
-{/* TODO: Replace with real Android screenshot of Media3 Now Playing controls */}
-
 <ScreenshotPlaceholder
-  src="/screenshots/now-playing.svg"
-  alt="Mp Media3 playback screen placeholder"
-  caption="Now Playing screen with Media3 transport controls and scrubber (placeholder)"
+  src="/screenshots/now-playing.jpg"
+  alt="Mp Now Playing screen showing blurred album cover backdrop, transport controls, volume slider, and Phone Speaker indicator"
+  caption="Now Playing screen with Media3 controls, volume slider, and active audio output pill"
 />
 
 :::note[Technical Note]

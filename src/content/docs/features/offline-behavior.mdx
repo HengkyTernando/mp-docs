@@ -1,6 +1,6 @@
 ---
 title: Offline Behavior
-description: Why Mp requires zero internet connectivity, zero accounts, and keeps all metadata local.
+description: Why Mp requires zero internet connectivity, zero accounts, and keeps all search and metadata local.
 ---
 
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
@@ -10,23 +10,22 @@ Mp is built from the ground up as an **offline-only** audio player. There is no 
 ## What It Does
 
 - **No `INTERNET` Permission**: Mp's Android manifest omits `android.permission.INTERNET` entirely, guaranteeing at the OS level that the app cannot send or receive network packets.
-- **Embedded Tag & Artwork Parsing**: Song titles, artists, album names, track numbers, and cover art are read directly from local file tags (`ID3v2`, `Vorbis Comments`, `MP4 atoms`) and Android's `MediaStore`.
+- **100% Local Search**: The **Search** screen queries local songs, artists, and albums directly on your device with zero server round-trips.
+- **Embedded Tag & Artwork Parsing**: Song titles, artists, album names, track numbers, lyrics, and cover art are read directly from local file tags (`ID3v2`, `Vorbis Comments`, `MP4 atoms`) and Android's `MediaStore`.
 - **Resilient Anywhere**: Designed for flights, underground commutes, rural hikes, and dedicated offline DAPs (Digital Audio Players) running Android 8.0+.
 
 ## How to Use It
 
 1. Transfer your music library onto internal storage or an SD card over USB, ADB, or a local file manager.
-2. Enable **Airplane Mode** or disconnect from Wi-Fi—Mp's library browsing, search, playlist creation, and palette extraction continue running at full speed.
-3. Keep album artwork embedded inside your audio files (or place a `cover.jpg` / `folder.jpg` inside the album directory) so Android's `MediaStore` displays crisp artwork offline.
-
-{/* TODO: Replace with real Android screenshot demonstrating offline library playback */}
+2. Enable **Airplane Mode** or disconnect from Wi-Fi—Mp's **Home**, **Library**, **Mix**, **Search**, and **Now Playing** continue running at full speed.
+3. Keep album artwork and `.lrc` / embedded lyrics inside your audio files so Mp displays cover art and synced lyrics offline.
 
 <ScreenshotPlaceholder
-  src="/screenshots/now-playing.svg"
-  alt="Mp offline playback screen placeholder"
-  caption="100% offline playback with embedded artwork and local metadata (placeholder)"
+  src="/screenshots/search.jpg"
+  alt="Mp Search screen showing offline local search input for songs, artists, or albums"
+  caption="Offline local Search screen indexing songs, artists, and albums directly on device"
 />
 
 :::note[Technical Note]
-Album cover art is loaded locally by **Coil** from `content://media/external/audio/albumart/<albumId>` URIs and cached on `context.cacheDir`. No remote cover-art scrapers or lyrics APIs are queried.
+Album cover art is loaded locally by **Coil** from `content://media/external/audio/albumart/<albumId>` URIs and cached on `context.cacheDir`. No remote cover-art scrapers or online lyrics APIs are queried.
 :::

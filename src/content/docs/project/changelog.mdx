@@ -14,17 +14,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Coming soon
 
 - **Built-in Equalizer**: Multi-band EQ presets and bass/loudness tuning tied to Media3 audio sessions.
-- **Synced Lyrics Viewer**: Offline `.lrc` sidecar and embedded `SYLT`/`USLT` lyric display.
-- **Android Auto Support**: Safe in-car browsing over local Albums and Playlists via `MediaLibraryService`.
+- **Android Auto Support**: Safe in-car browsing over local Albums and Mixes via `MediaLibraryService`.
 - **Folder Blacklist**: Exclude specific directories (such as voice recordings) directly inside Library settings.
+- **Sleep Timer**: Automatic fade-out and playback pause after a configurable duration.
 
 ## [1.0.0] - 2025-01-01
 
 ### Added
 
-- **Offline Library Indexing**: Browse local audio by Songs, Albums, Artists, Genres, and Folders via Android `MediaStore`.
-- **Media3 Playback Engine**: `ExoPlayer` with `DefaultAudioSink` float output, gapless playback, and background `MediaSessionService`.
-- **Queue & Now Playing**: Interactive seek bar, shuffle/repeat modes, Play Next, and drag-to-reorder Playing Queue sheet.
-- **Local Playlists**: Room-backed custom playlists and quick Favorites without altering audio files on disk.
-- **Material 3 Dark & Haze UI**: Translucent glassmorphism overlays powered by Haze and dynamic album-art accents via AndroidX Palette.
+- **Home & Library Views**: Home screen with Recently Played tracks and Albums grid, plus Library filter chips (`Songs`, `Albums`, `Artists`, `Playlists`) and Favorites.
+- **Media3 Playback Engine**: `ExoPlayer` with `DefaultAudioSink` float output, gapless playback, built-in volume slider, audio output indicator (`Phone Speaker`), and background `MediaSessionService`.
+- **Synced Lyrics Overlay**: Time-synced lyrics view highlighting the active line over a blurred artwork backdrop with compact header controls.
+- **Mix & Local Search**: Dedicated Mix tab (`+ Create Mix`) backed by Room SQLite alongside instant offline Search across songs, artists, and albums.
+- **Material 3 Dark & Floating Pill UI**: Translucent Mini-Player, floating pill navigation dock, blurred Now Playing artwork, and dynamic AndroidX Palette accents.
 - **Zero-Internet Architecture**: Completely offline operation without `INTERNET` permission or telemetry.

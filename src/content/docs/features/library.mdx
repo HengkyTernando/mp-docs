@@ -1,37 +1,32 @@
 ---
 title: Library
-description: Browse and search local Songs, Albums, Artists, Genres, and Folders indexed from Android MediaStore.
+description: Browse Home, Songs, Albums, Artists, Playlists, Favorites, and instant local Search indexed from Android MediaStore.
 ---
 
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
-The **Library** screen is the primary entry point of Mp. It organizes every audio track stored on your device into structured, responsive tabs without requiring manual file imports or cloud uploads.
+The **Home** and **Library** screens are the primary entry points of Mp. They organize every audio track stored on your device into structured views without requiring manual file imports or cloud accounts.
 
 ## What It Does
 
-Mp provides five focused views over your local audio collection:
+Mp provides fast, offline browsing through a floating bottom navigation bar (**Home**, **Mix**, **Library**) paired with a dedicated floating **Search** button:
 
-- **Songs**: A scrollable, alphabetical or recently-added list of all music tracks with duration, artist, and album metadata.
-- **Albums**: Grid view displaying album cover art, track counts, and album artist grouping.
-- **Artists**: Grouped artist catalog showing all albums and tracks attributed to each performer.
-- **Genres**: Category view derived from embedded ID3, Vorbis, or MP4 genre tags.
-- **Folders**: Directory-tree view mirroring your actual storage layout (such as `/Music`, `/Downloads`, or microSD folders).
-
-Instant local search lets you filter across titles, artists, and albums in real time as you type, without touching the network.
+- **Home**: Surfaces your **Recently Played** tracks at the top followed by a visual **Albums** cover grid.
+- **Library**: Filter across **Songs**, **Albums**, **Artists**, and **Playlists** chips, with track counts and album navigation chevrons.
+- **Favorites**: Tap the top-right star icon in **Home** or **Library** to jump straight to your starred tracks.
+- **Instant Local Search**: Tap the floating search button to filter local songs, artists, or albums in real time without touching the network.
 
 ## How to Use It
 
-1. Open the **Library** tab from the bottom navigation bar.
-2. Switch between **Songs**, **Albums**, **Artists**, **Genres**, and **Folders** using the top chip bar.
-3. Tap the **Search** bar to filter tracks locally, or use the **Sort** menu to order by title, artist, date added, or duration.
-4. Tap any track to start playback immediately, or tap the overflow menu (`⋮`) to **Play Next**, **Add to Queue**, or **Add to Playlist**.
-
-{/* TODO: Replace with real Android screenshot of the Library screen */}
+1. Open **Home** for quick access to Recently Played songs and recent Albums, or tap **Library** on the bottom pill bar.
+2. Switch between **Songs**, **Albums**, **Artists**, and **Playlists** using the filter chips below the title.
+3. Tap the floating **Search** button on the bottom right to open local search, or tap the top-right star icon to view Favorites.
+4. Tap any track to start playback immediately and reveal the floating Mini-Player, or tap the overflow menu (`⋮`) on a track for more actions.
 
 <ScreenshotPlaceholder
-  src="/screenshots/library-songs.svg"
-  alt="Mp Library Songs and search view placeholder"
-  caption="Library view showing Songs, Albums, Artists, and Folders tabs (placeholder)"
+  src="/screenshots/library.jpg"
+  alt="Mp Library screen showing Songs, Albums, Artists, Playlists filter chips and floating bottom navigation"
+  caption="Library view with Albums selected, floating Mini-Player, and bottom navigation pill"
 />
 
 :::note[Technical Note]

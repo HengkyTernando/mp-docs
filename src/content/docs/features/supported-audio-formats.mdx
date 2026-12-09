@@ -4,6 +4,7 @@ description: Audio containers, lossless codecs, and hi-res PCM capabilities supp
 ---
 
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
 
 Because Mp delegates decoding and audio rendering to **Jetpack Media3 ExoPlayer** alongside Android's native `MediaCodec` pipeline, it plays virtually every mainstream lossy and lossless audio format stored on Android devices.
 
@@ -11,27 +12,25 @@ Because Mp delegates decoding and audio rendering to **Jetpack Media3 ExoPlayer*
 
 | Format / Extension | Codec | Type | Support |
 | --- | --- | --- | --- |
-| `.mp3` | MPEG-1/2 Audio Layer III | Lossy | ✅ Full |
-| `.flac` | Free Lossless Audio Codec | Lossless (up to 24-bit/192 kHz) | ✅ Full |
-| `.m4a` / `.mp4` / `.aac` | AAC-LC / HE-AAC | Lossy | ✅ Full |
-| `.ogg` | Ogg Vorbis | Lossy | ✅ Full |
-| `.opus` | Opus in Ogg / Matroska | Lossy (high efficiency) | ✅ Full |
-| `.wav` | Linear PCM | Uncompressed | ✅ Full |
-| `.m4a` (ALAC) | Apple Lossless | Lossless | ⚠️ Device `MediaCodec` dependent |
-| `.amr` / `.3gp` | AMR-NB / AMR-WB | Voice | ✅ Supported if indexed |
+| `.mp3` | MPEG-1/2 Audio Layer III | Lossy | <StatusBadge status="done" label="Full" /> |
+| `.flac` | Free Lossless Audio Codec | Lossless (up to 24-bit/192 kHz) | <StatusBadge status="done" label="Full" /> |
+| `.m4a` / `.mp4` / `.aac` | AAC-LC / HE-AAC | Lossy | <StatusBadge status="done" label="Full" /> |
+| `.ogg` | Ogg Vorbis | Lossy | <StatusBadge status="done" label="Full" /> |
+| `.opus` | Opus in Ogg / Matroska | Lossy (high efficiency) | <StatusBadge status="done" label="Full" /> |
+| `.wav` | Linear PCM | Uncompressed | <StatusBadge status="done" label="Full" /> |
+| `.m4a` (ALAC) | Apple Lossless | Lossless | <StatusBadge status="warning" label="Device MediaCodec dependent" /> |
+| `.amr` / `.3gp` | AMR-NB / AMR-WB | Voice | <StatusBadge status="done" label="Supported if indexed" /> |
 
 ## How to Use It
 
 1. Copy your audio files (for example, `.flac` albums or `.mp3` tracks) into your device's `/Music` directory or microSD card.
-2. Trigger a library refresh from **Settings → Library → Rescan** if Android's media scanner hasn't picked up newly transferred files yet.
-3. Play any supported file directly from **Songs** or **Folders**.
-
-{/* TODO: Replace with real Android screenshot showing hi-res audio format metadata */}
+2. Trigger a library refresh from Settings if Android's media scanner hasn't picked up newly transferred files yet.
+3. Browse and play any supported file directly from **Library → Songs** or **Library → Albums**.
 
 <ScreenshotPlaceholder
-  src="/screenshots/albums-grid.svg"
-  alt="Mp Albums and FLAC folder browser placeholder"
-  caption="Folder and album view indexing FLAC and compressed audio files (placeholder)"
+  src="/screenshots/library.jpg"
+  alt="Mp Library Albums view indexing local FLAC and compressed audio albums"
+  caption="Library Albums view indexing local audio collections on the device"
 />
 
 :::note[Technical Note]

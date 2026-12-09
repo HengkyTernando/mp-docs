@@ -125,7 +125,7 @@ export default defineConfig({
 			},
 			sidebar: [
 				{
-					label: '📖 Getting Started',
+					label: 'Getting Started',
 					collapsed: false,
 					items: [
 						{ label: 'Introduction', slug: 'getting-started/introduction' },
@@ -135,7 +135,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '✨ Features',
+					label: 'Features',
 					collapsed: false,
 					items: [
 						{ label: 'Library', slug: 'features/library' },
@@ -148,7 +148,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '📘 User Guide',
+					label: 'User Guide',
 					collapsed: true,
 					items: [
 						{ label: 'Scanning Your Library', slug: 'user-guide/scanning-your-library' },
@@ -158,7 +158,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '🛠️ For Developers',
+					label: 'For Developers',
 					collapsed: true,
 					items: [
 						{ label: 'Architecture Overview', slug: 'developers/architecture-overview' },
@@ -171,7 +171,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '🚀 Project',
+					label: 'Project',
 					collapsed: true,
 					items: [
 						{ label: 'Changelog', slug: 'project/changelog' },
