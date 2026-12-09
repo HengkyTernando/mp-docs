@@ -1,0 +1,145 @@
+---
+import config from 'virtual:starlight/user-config';
+import { Icon } from 'astro-icon/components';
+
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+	{ label: 'Home', href: '/', active: pathname === '/' },
+	{
+		label: 'Docs',
+		href: '/getting-started/introduction/',
+		active:
+			pathname.startsWith('/getting-started/') ||
+			pathname.startsWith('/user-guide/') ||
+			pathname.startsWith('/developers/'),
+	},
+	{
+		label: 'Features',
+		href: '/features/library/',
+		active: pathname.startsWith('/features/'),
+	},
+	{
+		label: 'Changelog',
+		href: '/project/changelog/',
+		active: pathname.startsWith('/project/'),
+	},
+];
+---
+
+<div class="header mp-header">
+	<div class="title-wrapper sl-flex">
+		<SiteTitle />
+	</div>
+
+	<nav class="mp-top-nav" aria-label="Main navigation">
+		{
+			navLinks.map((item) => (
+				<a
+					href={item.href}
+					class:list={['mp-nav-link', { 'is-active': item.active }]}
+					aria-current={item.active ? 'page' : undefined}
+				>
+					{item.label}
+				</a>
+			))
+		}
+		<a
+			href="https://github.com/HengkyTernando/Mp"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="mp-nav-link mp-nav-external"
+		>
+			<Icon name="simple-icons:github" class="mp-nav-icon" aria-hidden="true" />
+			<span>GitHub</span>
+			<Icon name="lucide:external-link" class="mp-nav-ext-icon" aria-hidden="true" />
+		</a>
+	</nav>
+
+	<div class="mp-header-actions sl-flex print:hidden">
+		{shouldRenderSearch && <Search />}
+	</div>
+</div>
+
+<style>
+	@layer starlight.core {
+		.mp-header {
+			display: flex;
+			gap: 0.75rem;
+			justify-content: space-between;
+			align-items: center;
+			height: 100%;
+		}
+
+		.title-wrapper {
+			overflow: clip;
+			padding: 0.25rem;
+			margin: -0.25rem;
+			min-width: 0;
+			flex-shrink: 0;
+		}
+
+		.mp-top-nav {
+			display: none;
+			align-items: center;
+			gap: 0.25rem;
+		}
+
+		.mp-nav-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.375rem;
+			padding: 0.375rem 0.75rem;
+			border-radius: 8px;
+			font-size: 0.875rem;
+			font-weight: 500;
+			color: var(--text-secondary);
+			text-decoration: none;
+			white-space: nowrap;
+			transition: background-color 150ms ease, color 150ms ease;
+		}
+
+		.mp-nav-link:hover {
+			background-color: var(--bg-elevated);
+			color: var(--text-primary);
+		}
+
+		.mp-nav-link.is-active {
+			background-color: var(--accent-soft);
+			color: var(--accent);
+			font-weight: 600;
+		}
+
+		.mp-nav-icon {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		.mp-nav-ext-icon {
+			width: 0.8rem;
+			height: 0.8rem;
+			opacity: 0.8;
+			flex-shrink: 0;
+		}
+
+		.mp-header-actions {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			margin-inline-start: auto;
+		}
+
+		@media (min-width: 56rem) {
+			.mp-top-nav {
+				display: flex;
+			}
+		}
+	}
+</style>

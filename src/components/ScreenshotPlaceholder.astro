@@ -1,0 +1,40 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	caption: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+{/* TODO: Replace placeholder mockup SVG with real Android app screenshot */}
+<figure class="mp-card mp-shot-single">
+	<img src={src} alt={alt} loading="lazy" width="320" height="640" />
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	.mp-shot-single {
+		margin: 1.5rem auto;
+		max-width: 320px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1rem;
+	}
+
+	.mp-shot-single img {
+		width: 100%;
+		max-width: 230px;
+		height: auto;
+		border-radius: 12px;
+	}
+
+	.mp-shot-single figcaption {
+		text-align: center;
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+	}
+</style>

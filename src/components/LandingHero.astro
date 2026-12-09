@@ -1,0 +1,149 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const badges = [
+	{ icon: 'simple-icons:android', label: 'Android 8.0+' },
+	{ icon: 'simple-icons:kotlin', label: 'Kotlin' },
+	{ icon: 'simple-icons:jetpackcompose', label: 'Jetpack Compose' },
+	{ icon: 'lucide:scale', label: 'MIT License' },
+];
+---
+
+<section class="mp-hero">
+	<div class="mp-hero-glow" aria-hidden="true"></div>
+	<div class="mp-hero-inner">
+		<div class="mp-badge-row" aria-label="Platform and stack highlights">
+			{
+				badges.map((badge) => (
+					<span class="mp-pill">
+						<Icon name={badge.icon} class="mp-pill-icon" aria-hidden="true" />
+						<span>{badge.label}</span>
+					</span>
+				))
+			}
+		</div>
+
+		<h1 class="mp-hero-title">Mp — Offline Music Player</h1>
+
+		<p class="mp-hero-subtitle">
+			A modern, offline-first music player for Android built with Kotlin, Jetpack Compose, and
+			Media3.
+		</p>
+
+		<div class="mp-hero-actions">
+			<a href="/getting-started/introduction/" class="mp-btn mp-btn-primary">
+				<Icon name="lucide:book-open" class="mp-btn-icon" aria-hidden="true" />
+				<span>Get Started</span>
+			</a>
+			<a
+				href="https://github.com/HengkyTernando/Mp"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mp-btn mp-btn-secondary"
+			>
+				<Icon name="simple-icons:github" class="mp-btn-icon" aria-hidden="true" />
+				<span>View on GitHub</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.mp-hero {
+		position: relative;
+		overflow: hidden;
+		border: 1px solid var(--border-subtle);
+		border-radius: 12px;
+		background-color: var(--bg-surface);
+		padding: 3rem 1.5rem;
+		margin-bottom: 2.5rem;
+		text-align: center;
+	}
+
+	.mp-hero-glow {
+		position: absolute;
+		top: -90px;
+		left: 50%;
+		width: min(680px, 120%);
+		height: 320px;
+		transform: translate(-50%, 0);
+		background: radial-gradient(
+			ellipse at center,
+			var(--accent-glow) 0%,
+			rgba(22, 78, 99, 0.08) 50%,
+			transparent 75%
+		);
+		pointer-events: none;
+	}
+
+	.mp-hero-inner {
+		position: relative;
+		z-index: 1;
+		max-width: 720px;
+		margin-inline: auto;
+	}
+
+	.mp-badge-row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.mp-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.3rem 0.75rem;
+		border-radius: 9999px;
+		border: 1px solid var(--border-subtle);
+		background-color: var(--bg-base);
+		color: var(--text-primary);
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.mp-pill-icon {
+		width: 0.9rem;
+		height: 0.9rem;
+		color: var(--accent);
+	}
+
+	.mp-hero-title {
+		margin: 0 0 1rem;
+		font-size: clamp(2rem, 4.8vw, 3.25rem);
+		line-height: 1.12;
+		font-weight: 700;
+		background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.mp-hero-subtitle {
+		margin: 0 auto 2rem;
+		max-width: 600px;
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+	}
+
+	.mp-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.875rem;
+	}
+
+	.mp-btn-icon {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	@media (min-width: 48rem) {
+		.mp-hero {
+			padding: 4rem 2.5rem;
+		}
+	}
+</style>

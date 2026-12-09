@@ -1,0 +1,50 @@
+---
+interface Props {
+	status: 'done' | 'in-progress' | 'planned';
+	label?: string;
+}
+
+const { status, label } = Astro.props;
+
+const defaultLabels: Record<Props['status'], string> = {
+	done: '✅ Done',
+	'in-progress': '🚧 In Progress',
+	planned: '📋 Planned',
+};
+---
+
+<span class:list={['mp-status-badge', `mp-status-${status}`]}>
+	{label ?? defaultLabels[status]}
+</span>
+
+<style>
+	.mp-status-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.2rem 0.65rem;
+		border-radius: 9999px;
+		font-size: 0.8rem;
+		font-weight: 600;
+		white-space: nowrap;
+		border: 1px solid var(--border-subtle);
+	}
+
+	.mp-status-done {
+		background-color: rgba(52, 211, 153, 0.12);
+		border-color: rgba(52, 211, 153, 0.4);
+		color: var(--success);
+	}
+
+	.mp-status-in-progress {
+		background-color: rgba(251, 191, 36, 0.12);
+		border-color: rgba(251, 191, 36, 0.4);
+		color: var(--warning);
+	}
+
+	.mp-status-planned {
+		background-color: var(--accent-soft);
+		border-color: rgba(34, 211, 238, 0.4);
+		color: var(--accent);
+	}
+</style>

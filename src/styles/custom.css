@@ -1,0 +1,379 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+/* ==========================================================================
+   Dark Google Material 3 + Cyan-Blue Design Tokens
+   ========================================================================== */
+:root,
+:root[data-theme='dark'] {
+	/* Brand & Surface Tokens */
+	--bg-base: #0d1117;
+	--bg-surface: #161b22;
+	--bg-elevated: #1c2128;
+	--border-subtle: #30363d;
+	--text-primary: #e6edf3;
+	--text-secondary: #8b949e;
+	--text-muted: #6e7681;
+	--accent: #22d3ee;
+	--accent-hover: #06b6d4;
+	--accent-soft: #164e63;
+	--accent-glow: rgba(34, 211, 238, 0.15);
+	--success: #34d399;
+	--warning: #fbbf24;
+	--danger: #f87171;
+
+	/* Typography Tokens */
+	--font-heading: 'Google Sans', 'Product Sans', 'Inter', system-ui, -apple-system, sans-serif;
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+	/* Starlight Theme Overrides */
+	--sl-font: var(--font-sans);
+	--sl-font-mono: var(--font-mono);
+	--sl-content-width: 900px;
+	--sl-sidebar-width: 280px;
+
+	--sl-color-bg: var(--bg-base);
+	--sl-color-bg-nav: rgba(13, 17, 23, 0.8);
+	--sl-color-bg-sidebar: var(--bg-surface);
+	--sl-color-bg-inline-code: var(--bg-surface);
+	--sl-color-bg-accent: var(--accent);
+
+	--sl-color-hairline-light: var(--border-subtle);
+	--sl-color-hairline: var(--border-subtle);
+	--sl-color-hairline-shade: var(--border-subtle);
+
+	--sl-color-white: var(--text-primary);
+	--sl-color-gray-1: var(--text-primary);
+	--sl-color-gray-2: #c9d1d9;
+	--sl-color-gray-3: var(--text-secondary);
+	--sl-color-gray-4: var(--text-secondary);
+	--sl-color-gray-5: var(--border-subtle);
+	--sl-color-gray-6: var(--bg-surface);
+	--sl-color-gray-7: var(--bg-elevated);
+	--sl-color-black: var(--bg-base);
+
+	--sl-color-accent-low: var(--accent-soft);
+	--sl-color-accent: var(--accent-hover);
+	--sl-color-accent-high: var(--accent);
+	--sl-color-text-accent: var(--accent);
+	--sl-color-text-invert: var(--bg-base);
+}
+
+/* ==========================================================================
+   Base Typography & Accessibility Focus Ring
+   ========================================================================== */
+html {
+	background-color: var(--bg-base);
+	color: var(--text-primary);
+	color-scheme: dark;
+}
+
+body {
+	font-family: var(--font-sans);
+	background-color: var(--bg-base);
+	color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.mp-heading {
+	font-family: var(--font-heading);
+	letter-spacing: -0.015em;
+}
+
+code,
+kbd,
+samp,
+pre {
+	font-family: var(--font-mono);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent) !important;
+	outline-offset: 2px !important;
+}
+
+/* Links in prose: cyan accent, underline on hover only */
+.sl-markdown-content a:not(.mp-btn):not(.mp-card-link) {
+	color: var(--accent);
+	text-decoration: none;
+	transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.sl-markdown-content a:not(.mp-btn):not(.mp-card-link):hover {
+	color: var(--accent-hover);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Sticky Translucent Top Header & Navigation
+   ========================================================================== */
+header.header {
+	background-color: rgba(13, 17, 23, 0.8) !important;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* ==========================================================================
+   Sidebar Navigation (280px, Material 3 surface + cyan active bar)
+   ========================================================================== */
+nav.sidebar .sidebar-pane {
+	background-color: var(--bg-surface);
+	border-inline-end: 1px solid var(--border-subtle);
+}
+
+nav.sidebar .sidebar-content a {
+	border-radius: 0 8px 8px 0;
+	border-inline-start: 3px solid transparent;
+	padding-block: 0.4rem;
+	padding-inline: 0.75rem;
+	color: var(--text-secondary);
+	transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+nav.sidebar .sidebar-content a:hover {
+	background-color: var(--bg-elevated);
+	color: var(--text-primary);
+}
+
+nav.sidebar .sidebar-content a[aria-current='page'],
+nav.sidebar .sidebar-content a[aria-current='page']:hover {
+	background-color: var(--accent-soft);
+	border-inline-start: 3px solid var(--accent);
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* Mobile drawer surface */
+starlight-menu-button + #starlight__sidebar {
+	background-color: var(--bg-surface);
+}
+
+/* ==========================================================================
+   Right Table of Contents (Desktop)
+   ========================================================================== */
+starlight-toc nav a,
+.right-sidebar a {
+	color: var(--text-secondary);
+	transition: color 150ms ease, background-color 150ms ease;
+}
+
+starlight-toc nav a:hover,
+.right-sidebar a:hover {
+	color: var(--text-primary);
+}
+
+starlight-toc nav a[aria-current='true'] {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   Buttons (Primary & Secondary)
+   ========================================================================== */
+.mp-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border-radius: 8px;
+	padding: 0.65rem 1.25rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.mp-btn-primary {
+	background-color: var(--accent);
+	color: var(--bg-base) !important;
+	border: 1px solid var(--accent);
+}
+
+.mp-btn-primary:hover {
+	background-color: var(--accent-hover);
+	border-color: var(--accent-hover);
+	color: var(--bg-base) !important;
+}
+
+.mp-btn-secondary {
+	background-color: transparent;
+	color: var(--text-primary) !important;
+	border: 1px solid var(--border-subtle);
+}
+
+.mp-btn-secondary:hover {
+	background-color: var(--bg-elevated);
+	border-color: var(--accent);
+	color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   Cards, Callouts, Code Blocks & Tables
+   ========================================================================== */
+.mp-card {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	padding: 1.25rem;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mp-card:hover {
+	background-color: var(--bg-elevated);
+	border-color: var(--accent);
+}
+
+/* Starlight Callouts (Aside) */
+.starlight-aside {
+	border-radius: 12px;
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-inline-start-width: 4px;
+}
+
+.starlight-aside--note {
+	border-inline-start-color: var(--accent);
+	--sl-color-asides-text-accent: var(--accent);
+}
+
+.starlight-aside--tip {
+	border-inline-start-color: var(--success);
+	--sl-color-asides-text-accent: var(--success);
+}
+
+.starlight-aside--caution {
+	border-inline-start-color: var(--warning);
+	--sl-color-asides-text-accent: var(--warning);
+}
+
+.starlight-aside--danger {
+	border-inline-start-color: var(--danger);
+	--sl-color-asides-text-accent: var(--danger);
+}
+
+/* Inline code & Expressive Code blocks */
+.sl-markdown-content :not(pre) > code {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 6px;
+	padding: 0.15rem 0.4rem;
+	color: var(--accent);
+	font-size: 0.875em;
+}
+
+.expressive-code .frame {
+	border-radius: 6px !important;
+	border: 1px solid var(--border-subtle) !important;
+	box-shadow: none !important;
+}
+
+/* Tables */
+.sl-markdown-content table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: var(--bg-surface);
+}
+
+.sl-markdown-content th {
+	background-color: var(--bg-elevated);
+	color: var(--text-primary);
+	font-family: var(--font-heading);
+	font-weight: 600;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.sl-markdown-content td,
+.sl-markdown-content th {
+	padding: 0.75rem 1rem;
+	border-inline-end: 1px solid var(--border-subtle);
+}
+
+.sl-markdown-content tr > *:last-child {
+	border-inline-end: 0;
+}
+
+.sl-markdown-content tbody tr + tr td {
+	border-top: 1px solid var(--border-subtle);
+}
+
+/* Pagination links */
+.pagination-links a {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	box-shadow: none;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pagination-links a:hover {
+	background-color: var(--bg-elevated);
+	border-color: var(--accent);
+}
+
+/* Mermaid Diagrams */
+.sl-markdown-content .mermaid,
+.sl-markdown-content pre.mermaid {
+	display: flex;
+	justify-content: center;
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 12px;
+	padding: 1.5rem 1rem;
+	margin-block: 1.5rem;
+	overflow-x: auto;
+}
+
+/* ==========================================================================
+   Hero Glow Animation (respects prefers-reduced-motion)
+   ========================================================================== */
+@keyframes heroGlowPulse {
+	0%,
+	100% {
+		opacity: 0.75;
+		transform: translate(-50%, 0) scale(1);
+	}
+	50% {
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1.06);
+	}
+}
+
+.mp-hero-glow {
+	animation: heroGlowPulse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

@@ -1,0 +1,91 @@
+---
+// TODO: Replace SVG placeholder paths below with real Android app screenshots in /public/screenshots/
+const screenshots = [
+	{
+		src: '/screenshots/now-playing.svg',
+		alt: 'Mp Now Playing screen placeholder mockup',
+		caption: 'Now Playing — Media3 playback & scrubber',
+	},
+	{
+		src: '/screenshots/library-songs.svg',
+		alt: 'Mp Library Songs list placeholder mockup',
+		caption: 'Library — Instant local search & mini-player',
+	},
+	{
+		src: '/screenshots/albums-grid.svg',
+		alt: 'Mp Albums grid and folder browser placeholder mockup',
+		caption: 'Albums & Folders — Clean MediaStore indexing',
+	},
+	{
+		src: '/screenshots/playlists.svg',
+		alt: 'Mp Playlists screen placeholder mockup',
+		caption: 'Playlists — Local Room DB collections',
+	},
+	{
+		src: '/screenshots/theme-haze.svg',
+		alt: 'Mp Theme and Haze glassmorphism settings placeholder mockup',
+		caption: 'Theme & UI — Dynamic Palette & Haze blur',
+	},
+	{
+		src: '/screenshots/queue-sheet.svg',
+		alt: 'Mp Playing Queue bottom sheet placeholder mockup',
+		caption: 'Queue — Drag-to-reorder playback queue',
+	},
+];
+---
+
+{/* TODO: Replace placeholder screenshots with captured device PNG/WebP screenshots */}
+<div class="mp-shot-grid">
+	{
+		screenshots.map((shot) => (
+			<figure class="mp-card mp-shot-card">
+				<img src={shot.src} alt={shot.alt} loading="lazy" width="320" height="640" />
+				<figcaption>{shot.caption}</figcaption>
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.mp-shot-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-block: 1.5rem 2.5rem;
+	}
+
+	.mp-shot-card {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1rem;
+	}
+
+	.mp-shot-card img {
+		width: 100%;
+		max-width: 210px;
+		height: auto;
+		border-radius: 12px;
+	}
+
+	.mp-shot-card figcaption {
+		text-align: center;
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		line-height: 1.4;
+	}
+
+	@media (min-width: 40rem) {
+		.mp-shot-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.mp-shot-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

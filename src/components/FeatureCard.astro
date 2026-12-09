@@ -1,0 +1,72 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	title: string;
+	description: string;
+	icon: string;
+	href?: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+---
+
+{
+	href ? (
+		<a href={href} class="mp-card mp-feature-card mp-card-link">
+			<div class="mp-feature-icon-wrap">
+				<Icon name={icon} class="mp-feature-icon" aria-hidden="true" />
+			</div>
+			<h3 class="mp-feature-title">{title}</h3>
+			<p class="mp-feature-desc">{description}</p>
+		</a>
+	) : (
+		<div class="mp-card mp-feature-card">
+			<div class="mp-feature-icon-wrap">
+				<Icon name={icon} class="mp-feature-icon" aria-hidden="true" />
+			</div>
+			<h3 class="mp-feature-title">{title}</h3>
+			<p class="mp-feature-desc">{description}</p>
+		</div>
+	)
+}
+
+<style>
+	.mp-feature-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		text-decoration: none;
+		height: 100%;
+	}
+
+	.mp-feature-icon-wrap {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.35rem;
+		height: 2.35rem;
+		border-radius: 8px;
+		background-color: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	.mp-feature-icon {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.mp-feature-title {
+		margin: 0.125rem 0 0;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		color: var(--text-primary);
+	}
+
+	.mp-feature-desc {
+		margin: 0;
+		font-size: 0.925rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+</style>
