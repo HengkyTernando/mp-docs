@@ -1,0 +1,37 @@
+---
+title: First Run
+description: What happens during the initial permission prompt, MediaStore scan, and local cache setup.
+---
+
+When you open Mp for the first time, the app performs a fast, one-time onboarding sequence to gain read access to local audio files and populate its local cache.
+
+## 1. Runtime Audio Permission
+
+Android isolates shared media behind runtime permissions. Depending on your OS version, Mp requests:
+
+- **Android 13 (API 33) and newer**: `Manifest.permission.READ_MEDIA_AUDIO`
+- **Android 8.0 to 12L (API 26–32)**: `Manifest.permission.READ_EXTERNAL_STORAGE`
+
+Mp only requests audio read access—never contacts, location, or `INTERNET` permission. If you accidentally tap **Deny**, Mp shows an explanation screen with a shortcut to Android **App Info → Permissions** so you can grant access at any time.
+
+## 2. MediaStore Library Scan
+
+Once permission is granted, Mp queries Android's `MediaStore.Audio.Media.EXTERNAL_CONTENT_URI` via `ContentResolver`. During this scan:
+
+1. Audio files marked `IS_MUSIC != 0` (excluding short notification tones when filtered) are read with their title, artist, album, track number, duration, MIME type, and file path.
+2. Folders containing audio tracks are grouped so you can browse by directory in addition to Albums and Artists.
+3. Changes are mapped into domain models and stored in the local Room database for instant filtering and sorting on subsequent launches.
+
+## 3. What Gets Cached & Where
+
+All cached metadata stays inside Mp's app-private sandbox—no external folders are cluttered:
+
+| Cached Data | Storage Location | Purpose |
+| --- | --- | --- |
+| Track metadata & playlists | App-private Room SQLite database (`databases/`) | Instant offline search, sorting, and playlist persistence |
+| Resized album art thumbnails | `context.cacheDir` (Coil disk cache) | Smooth scrolling in song lists without re-decoding large embedded images |
+| Palette accent swatches | In-memory / Room-linked color tokens | Fast Now Playing background tinting without UI stutter |
+
+:::note[Safe to Clear Cache]
+Clearing **Cache** in Android Settings only removes resized image thumbnails (which regenerate automatically). Clearing **Storage / App Data** resets custom local playlists and theme preferences.
+:::

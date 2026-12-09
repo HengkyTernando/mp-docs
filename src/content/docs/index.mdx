@@ -1,40 +1,95 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Mp — Offline Music Player
+description: A modern, offline-first music player for Android built with Kotlin, Jetpack Compose, and Media3.
+template: splash
+tableOfContents: false
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
-  actions:
-    - text: Example Guide
-      link: /guides/example/
-      icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+  title: ''
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import LandingHero from '../../components/LandingHero.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import ScreenshotShowcase from '../../components/ScreenshotShowcase.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Next steps
+<LandingHero />
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
-</CardGrid>
+## Preview
+
+{/* TODO: Replace placeholder SVG screenshots with real Android app screenshots */}
+
+<ScreenshotShowcase />
+
+## Why Mp?
+
+<FeatureGrid columns={3}>
+  <FeatureCard
+    icon="lucide:hard-drive"
+    title="Offline-First Library"
+    description="Indexes songs, albums, artists, genres, and folders directly from your Android MediaStore without needing a cloud account."
+    href="/features/library/"
+  />
+  <FeatureCard
+    icon="lucide:disc-3"
+    title="Media3 Hi-Res Playback"
+    description="Powered by Jetpack Media3 ExoPlayer with DefaultAudioSink float output, gapless transitions, and background media controls."
+    href="/features/playback/"
+  />
+  <FeatureCard
+    icon="lucide:list-music"
+    title="Queue & Now Playing"
+    description="Drag-to-reorder playback queue, Play Next insertion, and a responsive Now Playing sheet synced via MediaController."
+    href="/features/queue-and-now-playing/"
+  />
+  <FeatureCard
+    icon="lucide:folder-heart"
+    title="Local Playlists"
+    description="Create, rename, and organize custom playlists stored locally in Room with zero cloud sync dependency."
+    href="/features/playlists/"
+  />
+  <FeatureCard
+    icon="lucide:palette"
+    title="Dynamic Palette & Haze UI"
+    description="Material 3 dark surfaces enhanced with subtle Haze glassmorphism and album-art accents extracted via AndroidX Palette."
+    href="/features/theme-and-ui/"
+  />
+  <FeatureCard
+    icon="lucide:audio-waveform"
+    title="Broad Audio Format Support"
+    description="Plays MP3, FLAC, OGG Vorbis, Opus, AAC/M4A, WAV, and other local containers supported by Media3."
+    href="/features/supported-audio-formats/"
+  />
+  <FeatureCard
+    icon="lucide:shield-check"
+    title="Zero Tracking & Privacy"
+    description="No analytics, no telemetry, and no network accounts. Your listening history stays strictly on your device."
+    href="/features/offline-behavior/"
+  />
+  <FeatureCard
+    icon="lucide:layers"
+    title="Clean Architecture"
+    description="Built in Kotlin with Jetpack Compose, Room, Koin, and strict Clean Architecture + MVVM separation."
+    href="/developers/architecture-overview/"
+  />
+</FeatureGrid>
+
+## Quick Install
+
+Install a prebuilt APK from GitHub Releases or compile the debug build locally from source.
+
+<Tabs>
+  <TabItem label="Download APK" icon="rocket">
+    Download the latest signed APK from [GitHub Releases](https://github.com/HengkyTernando/Mp/releases), enable installation from unknown sources for your browser or file manager, and grant audio read permission on first launch.
+
+    See the [Installation guide](/getting-started/installation/) for step-by-step details.
+  </TabItem>
+  <TabItem label="Build from Source" icon="laptop">
+    ```bash
+    git clone https://github.com/HengkyTernando/Mp.git
+    cd Mp && ./gradlew assembleDebug
+    ```
+
+    The debug APK is generated under `app/build/outputs/apk/debug/`. Read [Build from Source](/getting-started/build-from-source/) for JDK and Android SDK requirements.
+  </TabItem>
+</Tabs>

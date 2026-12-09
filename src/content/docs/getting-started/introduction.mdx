@@ -1,0 +1,31 @@
+---
+title: Introduction
+description: Learn what Mp is, who it is built for, and the offline-first design principles behind the app.
+---
+
+**Mp — Offline Music Player** is an open-source, offline-first Android audio player built with Kotlin, Jetpack Compose, and Jetpack Media3. It is designed for listeners who keep curated MP3, FLAC, Opus, or M4A libraries directly on their device storage and want a fast, tactile player without streaming clutter, ads, or user tracking.
+
+## Who Mp Is For
+
+Modern mobile music apps are overwhelmingly built around cloud subscriptions, algorithmic feeds, and background telemetry. Mp targets users who maintain local music collections on internal storage or microSD cards and prefer:
+
+- **Instant local library access** organized by Songs, Albums, Artists, Genres, and Folders.
+- **Reliable offline playback** in airplanes, subways, or low-connectivity areas.
+- **Clean Material 3 visuals** with dark surfaces, subtle glassmorphism, and dynamic color accents derived from album artwork.
+- **Modern Android engineering** built cleanly with Jetpack Compose, Room, Koin, and Media3.
+
+## Core Principles
+
+1. **Offline-First by Design**: Mp assumes zero network connectivity. Every scan, search query, playlist edit, and album-art palette extraction runs locally on the device.
+2. **Zero Tracking & Zero Accounts**: Mp does not require login, cloud backup, or analytics SDKs. Listening habits remain private on your phone.
+3. **Local Library Ownership**: Rather than locking files into a proprietary container, Mp indexes standard audio files exposed by Android's `MediaStore` and preserves your existing directory layout.
+
+:::tip[Looking for technical internals?]
+If you want to contribute or inspect the Clean Architecture layers, jump to [Architecture Overview](/developers/architecture-overview/) or [Tech Stack](/developers/tech-stack/).
+:::
+
+## Next Steps
+
+- [Install Mp](/getting-started/installation/) from GitHub Releases onto your Android 8.0+ device.
+- [Build from Source](/getting-started/build-from-source/) using JDK 17 and Android Studio Ladybug+.
+- Understand what happens on [First Run](/getting-started/first-run/) when Mp scans your audio library.

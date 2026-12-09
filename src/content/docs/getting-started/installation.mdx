@@ -1,0 +1,37 @@
+---
+title: Installation
+description: System requirements and step-by-step instructions to install Mp on Android 8.0+ devices.
+---
+
+Mp is distributed as a standard Android APK via GitHub Releases. Because it runs completely offline, no Google Play Services account or companion desktop installer is required.
+
+## Device Requirements
+
+| Requirement | Minimum / Supported |
+| --- | --- |
+| Android Version | Android 8.0 Oreo (API 26) or higher |
+| CPU Architecture | `arm64-v8a` (phones/tablets) and `x86_64` (emulators) |
+| Storage | ~25 MB for the app + local thumbnail/database cache |
+| Permissions | Audio read access (`READ_MEDIA_AUDIO` or `READ_EXTERNAL_STORAGE`) |
+
+## Step-by-Step Installation
+
+1. **Download the APK**
+   Open the [Mp GitHub Releases](https://github.com/HengkyTernando/Mp/releases) page on your Android device and download the latest `app-release.apk` (or `app-debug.apk` for pre-release testing).
+
+2. **Allow Unknown App Installs**
+   When opening the downloaded `.apk` from your browser or file manager, Android prompts you to allow installations from that source:
+   - Tap **Settings** in the prompt.
+   - Toggle **Allow from this source** for your browser or file manager.
+   - Navigate back and tap **Install**.
+
+3. **Grant Media Permission on Launch**
+   Open **Mp** after installation completes. On the welcome prompt, tap **Grant Permission** so Mp can query local audio files from Android's `MediaStore`.
+
+:::caution[Verify Download Source]
+Only download Mp APKs from the official [HengkyTernando/Mp Releases](https://github.com/HengkyTernando/Mp/releases) repository or compile directly from source. Avoid third-party APK mirror sites that repackage binaries.
+:::
+
+## Updating Mp
+
+To update to a newer release, download the latest APK signed with the same release key and install it over the existing app. Your local Room playlists and theme preferences remain intact across updates.

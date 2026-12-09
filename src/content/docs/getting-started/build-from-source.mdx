@@ -1,0 +1,61 @@
+---
+title: Build from Source
+description: Prerequisites, Gradle commands, and troubleshooting tips for compiling Mp locally.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Compiling Mp from source lets you test unreleased changes, inspect Media3 audio settings, or build a custom debug APK.
+
+## Prerequisites
+
+Ensure the following tools are installed before cloning the repository:
+
+- **JDK 17** (Temurin, JetBrains Runtime, or Oracle JDK 17)
+- **Android Studio Ladybug (2024.2.1)** or newer
+- **Android SDK Platform 35** (`compileSdk = 35`, `targetSdk = 35`, `minSdk = 26`)
+- **Git**
+
+## Clone and Build
+
+<Tabs>
+  <TabItem label="Linux / macOS">
+    ```bash
+    git clone https://github.com/HengkyTernando/Mp.git
+    cd Mp
+    ./gradlew assembleDebug
+    ```
+  </TabItem>
+  <TabItem label="Windows (PowerShell)">
+    ```powershell
+    git clone https://github.com/HengkyTernando/Mp.git
+    cd Mp
+    .\gradlew.bat assembleDebug
+    ```
+  </TabItem>
+</Tabs>
+
+When Gradle finishes, the installable APK is written to:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+To install directly onto a connected device or emulator with USB debugging enabled:
+
+```bash
+./gradlew installDebug
+```
+
+## Common Build Errors & Fixes
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| `Unsupported class file major version` | Gradle is running on JDK 21+ or JDK 11 instead of JDK 17 | Set `JAVA_HOME` or Android Studio **Gradle JDK** to **JDK 17** |
+| `Failed to find Platform SDK with path: platforms;android-35` | Android SDK 35 is not installed | Open **SDK Manager** in Android Studio and install **Android 15 (API 35)** |
+| `OutOfMemoryError: Metaspace` | Default Gradle JVM heap is too small for Compose + KSP/Room | Increase `-Xmx` in `gradle.properties`, e.g. `org.gradle.jvmargs=-Xmx4096m` |
+| `Compose Compiler version mismatch` | Kotlin plugin and Compose compiler BOM out of sync | Sync Gradle using the bundled `gradle/libs.versions.toml` version catalog |
+
+:::tip[Run Verification Before Submitting PRs]
+Run `./gradlew testDebugUnitTest ktlintCheck` before opening a pull request so unit tests and formatting checks pass in CI.
+:::
