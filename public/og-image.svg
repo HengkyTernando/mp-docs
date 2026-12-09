@@ -1,30 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="#164e63" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    <radialGradient id="linearGlow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#5e6ad2" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#08090a" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" />
-      <stop offset="100%" stop-color="#06b6d4" />
+    <linearGradient id="linearText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a0a4ad" />
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0d1117" />
-  <rect width="1200" height="630" fill="url(#glow)" />
-  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#161b22" fill-opacity="0.65" stroke="#30363d" stroke-width="2" />
-  <rect x="96" y="112" width="84" height="84" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2" />
-  <circle cx="138" cy="154" r="28" fill="#164e63" fill-opacity="0.45" />
-  <path d="M150 132v26.5a8.5 8.5 0 1 1-5-7.82v-10.2l-16 4.2v19.3a8.5 8.5 0 1 1-5-7.82v-17.1a3 3 0 0 1 2.25-2.9l20.4-5.44A2.5 2.5 0 0 1 150 132Z" fill="url(#titleGrad)" />
-  <text x="96" y="274" fill="url(#titleGrad)" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700">Mp — Offline Music Player</text>
-  <text x="96" y="334" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">A modern, offline-first music player for Android built with</text>
-  <text x="96" y="374" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">Kotlin, Jetpack Compose, and Media3.</text>
-  <rect x="96" y="446" width="164" height="44" rx="22" fill="#164e63" stroke="#22d3ee" stroke-width="1.5" />
-  <text x="178" y="474" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Android 8.0+</text>
-  <rect x="278" y="446" width="120" height="44" rx="22" fill="#1c2128" stroke="#30363d" stroke-width="1.5" />
-  <text x="338" y="474" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Kotlin</text>
-  <rect x="416" y="446" width="210" height="44" rx="22" fill="#1c2128" stroke="#30363d" stroke-width="1.5" />
-  <text x="521" y="474" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Jetpack Compose</text>
-  <rect x="644" y="446" width="150" height="44" rx="22" fill="#1c2128" stroke="#30363d" stroke-width="1.5" />
-  <text x="719" y="474" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Media3</text>
+  <rect width="1200" height="630" fill="#08090a" />
+  <rect width="1200" height="630" fill="url(#linearGlow)" />
+  <rect x="48" y="48" width="1104" height="534" rx="16" fill="#0f1011" stroke="#1f2023" stroke-width="2" />
+  <rect x="96" y="112" width="76" height="76" rx="14" fill="#16171a" stroke="#2a2b2f" stroke-width="2" />
+  <path d="M148 130v24a7.5 7.5 0 1 1-4.5-6.9v-9.4l-14.5 3.9v17.4a7.5 7.5 0 1 1-4.5-6.9v-15.4a2.8 2.8 0 0 1 2.1-2.7l18.5-4.9A2.3 2.3 0 0 1 148 130Z" fill="#f7f8f8" />
+  <text x="96" y="274" fill="url(#linearText)" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.5">Mp — Offline Music Player</text>
+  <text x="96" y="332" fill="#b4bcd0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="400">A modern, offline-first music player for Android built with</text>
+  <text x="96" y="370" fill="#62666d" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="400">Kotlin, Jetpack Compose, and Media3.</text>
+  <rect x="96" y="446" width="152" height="40" rx="20" fill="#16171a" stroke="#1f2023" stroke-width="1.5" />
+  <text x="172" y="472" text-anchor="middle" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500">Android 8.0+</text>
+  <rect x="264" y="446" width="108" height="40" rx="20" fill="#16171a" stroke="#1f2023" stroke-width="1.5" />
+  <text x="318" y="472" text-anchor="middle" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500">Kotlin</text>
+  <rect x="388" y="446" width="194" height="40" rx="20" fill="#16171a" stroke="#1f2023" stroke-width="1.5" />
+  <text x="485" y="472" text-anchor="middle" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500">Jetpack Compose</text>
+  <rect x="598" y="446" width="132" height="40" rx="20" fill="#16171a" stroke="#1f2023" stroke-width="1.5" />
+  <text x="664" y="472" text-anchor="middle" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500">Media3</text>
 </svg>

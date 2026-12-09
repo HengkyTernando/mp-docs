@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 640" fill="none">
-  <rect width="320" height="640" rx="32" fill="#0d1117" stroke="#30363d" stroke-width="3" />
-  <rect x="120" y="16" width="80" height="6" rx="3" fill="#30363d" />
-  <rect x="16" y="76" width="288" height="540" rx="24" fill="#161b22" stroke="#30363d" stroke-width="1.5" />
-  <rect x="136" y="90" width="48" height="4" rx="2" fill="#30363d" />
-  <text x="34" y="124" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Playing Queue</text>
-  <text x="286" y="124" text-anchor="end" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Clear</text>
-  <rect x="30" y="144" width="260" height="58" rx="12" fill="#164e63" fill-opacity="0.55" stroke="#22d3ee" />
-  <text x="46" y="169" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="13" font-weight="600">1. Midnight Frequency</text>
-  <text x="46" y="187" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="11">Aether · Currently playing</text>
-  <g fill="#1c2128" stroke="#30363d">
-    <rect x="30" y="214" width="260" height="58" rx="12" />
-    <rect x="30" y="284" width="260" height="58" rx="12" />
-    <rect x="30" y="354" width="260" height="58" rx="12" />
-    <rect x="30" y="424" width="260" height="58" rx="12" />
+  <rect width="320" height="640" rx="24" fill="#08090a" stroke="#1f2023" stroke-width="2" />
+  <rect x="120" y="16" width="80" height="5" rx="2.5" fill="#2a2b2f" />
+  <rect x="16" y="76" width="288" height="540" rx="12" fill="#0f1011" stroke="#1f2023" stroke-width="1.5" />
+  <rect x="136" y="90" width="48" height="4" rx="2" fill="#2a2b2f" />
+  <text x="34" y="124" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Playing Queue</text>
+  <text x="286" y="124" text-anchor="end" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500">Clear</text>
+  <rect x="30" y="144" width="260" height="58" rx="8" fill="#1e1f3a" stroke="#5e6ad2" />
+  <text x="46" y="169" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">1. Midnight Frequency</text>
+  <text x="46" y="187" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="11">Aether · Currently playing</text>
+  <g fill="#16171a" stroke="#1f2023">
+    <rect x="30" y="214" width="260" height="58" rx="8" />
+    <rect x="30" y="284" width="260" height="58" rx="8" />
+    <rect x="30" y="354" width="260" height="58" rx="8" />
+    <rect x="30" y="424" width="260" height="58" rx="8" />
   </g>
-  <text x="46" y="239" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="13" font-weight="600">2. Glass Horizon</text>
-  <text x="46" y="257" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">Kira · Drag handle ☰</text>
-  <text x="46" y="309" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="13" font-weight="600">3. Cyan Drift</text>
-  <text x="46" y="327" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">Nora · Drag handle ☰</text>
-  <text x="46" y="379" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="13" font-weight="600">4. Signal Static</text>
-  <text x="46" y="397" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">Mono · Drag handle ☰</text>
-  <text x="46" y="449" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="13" font-weight="600">5. Solaris Echoes</text>
-  <text x="46" y="467" fill="#8b949e" font-family="system-ui, sans-serif" font-size="11">Vektor · Drag handle ☰</text>
-  <text x="160" y="586" text-anchor="middle" fill="#8b949e" font-family="system-ui, sans-serif" font-size="12">PLACEHOLDER MOCKUP</text>
+  <text x="46" y="239" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">2. Glass Horizon</text>
+  <text x="46" y="257" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11">Kira · Drag handle ☰</text>
+  <text x="46" y="309" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">3. Indigo Drift</text>
+  <text x="46" y="327" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11">Nora · Drag handle ☰</text>
+  <text x="46" y="379" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">4. Signal Static</text>
+  <text x="46" y="397" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11">Mono · Drag handle ☰</text>
+  <text x="46" y="449" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">5. Solaris Echoes</text>
+  <text x="46" y="467" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11">Vektor · Drag handle ☰</text>
+  <text x="160" y="586" text-anchor="middle" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11">PLACEHOLDER MOCKUP</text>
 </svg>

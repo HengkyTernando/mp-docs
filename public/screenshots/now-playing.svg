@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 640" fill="none">
-  <rect width="320" height="640" rx="32" fill="#0d1117" stroke="#30363d" stroke-width="3" />
-  <rect x="120" y="16" width="80" height="6" rx="3" fill="#30363d" />
-  <text x="28" y="54" fill="#8b949e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">NOW PLAYING · PLACEHOLDER</text>
-  <rect x="28" y="76" width="264" height="264" rx="20" fill="#161b22" stroke="#30363d" stroke-width="1.5" />
-  <circle cx="160" cy="208" r="76" fill="#164e63" fill-opacity="0.45" />
-  <path d="M180 162v60a16 16 0 1 1-10-14.8v-25.2l-30 8v37.2a16 16 0 1 1-10-14.8v-42.6a6 6 0 0 1 4.5-5.8l39-10.4A5 5 0 0 1 180 162Z" fill="#22d3ee" />
-  <text x="28" y="382" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Midnight Frequency</text>
-  <text x="28" y="408" fill="#8b949e" font-family="system-ui, sans-serif" font-size="14">Local FLAC · 24-bit / 96 kHz</text>
-  <rect x="28" y="438" width="264" height="6" rx="3" fill="#1c2128" />
-  <rect x="28" y="438" width="154" height="6" rx="3" fill="#22d3ee" />
-  <circle cx="182" cy="441" r="8" fill="#22d3ee" />
-  <text x="28" y="464" fill="#8b949e" font-family="monospace" font-size="12">02:14</text>
-  <text x="292" y="464" text-anchor="end" fill="#8b949e" font-family="monospace" font-size="12">03:48</text>
-  <circle cx="160" cy="524" r="32" fill="#22d3ee" />
-  <path d="M153 511l20 13-20 13v-26Z" fill="#0d1117" />
-  <circle cx="88" cy="524" r="20" fill="#161b22" stroke="#30363d" />
-  <path d="M94 516l-12 8 12 8v-16Z" fill="#e6edf3" />
-  <circle cx="232" cy="524" r="20" fill="#161b22" stroke="#30363d" />
-  <path d="M226 516l12 8-12 8v-16Z" fill="#e6edf3" />
-  <rect x="28" y="580" width="264" height="36" rx="12" fill="#161b22" stroke="#30363d" />
-  <text x="160" y="603" text-anchor="middle" fill="#8b949e" font-family="system-ui, sans-serif" font-size="12">Up Next: 14 tracks in queue</text>
+  <rect width="320" height="640" rx="24" fill="#08090a" stroke="#1f2023" stroke-width="2" />
+  <rect x="120" y="16" width="80" height="5" rx="2.5" fill="#2a2b2f" />
+  <text x="28" y="54" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">NOW PLAYING · PLACEHOLDER</text>
+  <rect x="28" y="76" width="264" height="264" rx="12" fill="#0f1011" stroke="#1f2023" stroke-width="1.5" />
+  <circle cx="160" cy="208" r="72" fill="#16171a" stroke="#2a2b2f" />
+  <path d="M180 162v60a16 16 0 1 1-10-14.8v-25.2l-30 8v37.2a16 16 0 1 1-10-14.8v-42.6a6 6 0 0 1 4.5-5.8l39-10.4A5 5 0 0 1 180 162Z" fill="#f7f8f8" />
+  <text x="28" y="382" fill="#f7f8f8" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="600">Midnight Frequency</text>
+  <text x="28" y="408" fill="#b4bcd0" font-family="Inter, system-ui, sans-serif" font-size="13">Local FLAC · 24-bit / 96 kHz</text>
+  <rect x="28" y="438" width="264" height="4" rx="2" fill="#16171a" />
+  <rect x="28" y="438" width="154" height="4" rx="2" fill="#5e6ad2" />
+  <circle cx="182" cy="440" r="6" fill="#f7f8f8" />
+  <text x="28" y="464" fill="#62666d" font-family="monospace" font-size="12">02:14</text>
+  <text x="292" y="464" text-anchor="end" fill="#62666d" font-family="monospace" font-size="12">03:48</text>
+  <circle cx="160" cy="524" r="30" fill="#5e6ad2" />
+  <path d="M153 512l19 12-19 12v-24Z" fill="#ffffff" />
+  <circle cx="88" cy="524" r="20" fill="#0f1011" stroke="#2a2b2f" />
+  <path d="M94 516l-12 8 12 8v-16Z" fill="#f7f8f8" />
+  <circle cx="232" cy="524" r="20" fill="#0f1011" stroke="#2a2b2f" />
+  <path d="M226 516l12 8-12 8v-16Z" fill="#f7f8f8" />
+  <rect x="28" y="580" width="264" height="36" rx="8" fill="#0f1011" stroke="#1f2023" />
+  <text x="160" y="603" text-anchor="middle" fill="#62666d" font-family="Inter, system-ui, sans-serif" font-size="12">Up Next: 14 tracks in queue</text>
 </svg>
