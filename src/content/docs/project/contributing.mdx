@@ -1,0 +1,45 @@
+---
+title: Contributing
+description: How to fork, develop, format, and submit pull requests to Mp — Offline Music Player.
+---
+
+Contributions of all sizes are welcome—from bug fixes and Media3 improvements to documentation updates.
+
+## Fork & Pull Request Workflow
+
+1. **Fork** the [HengkyTernando/Mp](https://github.com/HengkyTernando/Mp) repository and clone your fork locally.
+2. **Create a feature branch** from `main`:
+   ```bash
+   git checkout -b feat/folder-blacklist
+   ```
+3. **Make focused commits** and verify formatting and unit tests before pushing:
+   ```bash
+   ./gradlew ktlintCheck testDebugUnitTest
+   ```
+4. **Open a Pull Request** targeting `main` with a clear summary, linked issue number, and screenshots if UI changed.
+
+## Coding Style
+
+- Follow standard [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) verified by **KtLint**.
+- Respect Clean Architecture boundaries: keep `domain/` free of Android imports and keep UI state `@Immutable`.
+- Keep changes scoped; avoid unrelated formatting diffs across untouched files.
+
+## Commit Message Format
+
+Mp uses [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Prefix | Purpose | Example |
+| --- | --- | --- |
+| `feat:` | New user-facing feature | `feat(player): add sleep timer tile` |
+| `fix:` | Bug fix | `fix(library): handle null album artist in MediaStore` |
+| `docs:` | Documentation changes | `docs: update build prerequisites for SDK 35` |
+| `refactor:` | Code restructuring without behavior change | `refactor(media): extract AudioSink factory` |
+| `test:` | Unit or instrumentation tests | `test(playlists): cover duplicate track guard` |
+
+## Issue Templates
+
+When filing a bug report on GitHub, include:
+
+- **Device & Android version** (e.g., Pixel 7, Android 15)
+- **Audio format** involved (e.g., 24-bit FLAC, MP3)
+- **Reproduction steps** and relevant Logcat stack traces

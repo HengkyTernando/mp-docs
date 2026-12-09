@@ -1,49 +1,85 @@
-# Starlight Starter Kit: Basics
+# Mp — Offline Music Player Documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Static documentation site for **Mp — Offline Music Player**, built with [Astro](https://astro.build/), [Starlight](https://starlight.astro.build/), Tailwind CSS v4 (`@tailwindcss/vite` + `@astrojs/starlight-tailwind`), `astro-icon`, `astro-mermaid`, and [Pagefind](https://pagefind.app/) search.
 
+> **Note on Tailwind integration**: Astro 7 requires Tailwind CSS v4 via `@tailwindcss/vite` and `@astrojs/starlight-tailwind` (`@astrojs/tailwind` v6 only supports Astro 3–5).
+
+---
+
+## Local Development
+
+**Prerequisites:** Node.js `20+` and `pnpm`.
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start local dev server
+pnpm dev
+
+# Build static site into dist/
+pnpm build
+
+# Preview production static build locally
+pnpm preview
 ```
-pnpm create astro@latest -- --template starlight
+
+---
+
+## Content Structure
+
+Documentation lives in `src/content/docs/`:
+
+- `index.mdx` — Landing page
+- `404.mdx` — Custom 404 page
+- `getting-started/` — Introduction, Installation, Build from Source, First Run
+- `features/` — Library, Playback, Queue & Now Playing, Playlists, Theme & UI, Supported Audio Formats, Offline Behavior
+- `user-guide/` — Scanning Your Library, Creating Playlists, Adjusting Theme, FAQ & Troubleshooting
+- `developers/` — Architecture Overview, Tech Stack, Module Structure, Playback Flow, Dependency Injection, Code Conventions, API Reference
+- `project/` — Changelog, Roadmap, Contributing, License, Credits
+
+Sidebar navigation and site metadata are configured in `astro.config.mjs`, and Dark Material 3 + Cyan theme tokens live in `src/styles/custom.css`.
+
+---
+
+## Deploying to Cloudflare Pages
+
+This site outputs pure static HTML/CSS/JS (`output: 'static'`) with no SSR or server-side functions.
+
+### Option 1: Cloudflare Dashboard (Git Integration)
+
+1. Push this repository to GitHub.
+2. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+3. Select your repository and configure:
+   - **Production branch**: `main`
+   - **Build command**: `pnpm build`
+   - **Build output directory**: `dist`
+4. Under **Environment variables (optional)**, set `NODE_VERSION = 20` (also configured via `.node-version`).
+5. Click **Save and Deploy**.
+
+### Option 2: Wrangler CLI (Local Manual Deploy)
+
+```bash
+# Authenticate once with Cloudflare
+pnpm exec wrangler login
+
+# Build and preview locally using Cloudflare Pages runtime
+pnpm build
+pnpm cf:preview
+
+# Deploy dist/ to Cloudflare Pages
+pnpm deploy
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`wrangler.toml` is preconfigured with `name = "mp-docs"`, `compatibility_date = "2024-12-01"`, and `pages_build_output_dir = "dist"`.
 
-## 🚀 Project Structure
+### Option 3: GitHub Actions (Automated CI/CD)
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+The workflow in `.github/workflows/deploy.yml` builds and deploys automatically on every push to `main`.
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
+Add the following repository secrets in **GitHub → Settings → Secrets and variables → Actions**:
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+| Secret | Description |
+| --- | --- |
+| `CF_API_TOKEN` | Cloudflare API token with **Cloudflare Pages: Edit** permission |
+| `CF_ACCOUNT_ID` | Your Cloudflare Account ID (found in the Cloudflare Dashboard sidebar) |
