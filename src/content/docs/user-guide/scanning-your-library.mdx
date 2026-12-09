@@ -1,0 +1,35 @@
+---
+title: Scanning Your Library
+description: How to organize local music folders, run manual rescans, and resolve missing tracks in MediaStore.
+---
+
+Mp automatically discovers audio files indexed by Android's system `MediaStore`, making newly copied albums appear quickly across **Songs**, **Albums**, **Artists**, **Genres**, and **Folders**.
+
+## Recommended Storage Layout
+
+For predictable scanning across Android 8.0 through Android 15+, store audio files inside standard media directories:
+
+- Internal storage: `/storage/emulated/0/Music/<Artist>/<Album>/`
+- External SD card: `/storage/<SD-CARD-ID>/Music/`
+- Podcasts or downloads: `/storage/emulated/0/Download/` (when files contain valid music tags)
+
+Keeping each album in its own folder with clean ID3/Vorbis metadata (`Title`, `Artist`, `Album`, `Track #`) ensures accurate grouping and artwork matching.
+
+## Triggering a Manual Rescan
+
+When you transfer songs via USB cable or ADB, Android's background `MediaScanner` can take a minute to index new files. To refresh Mp immediately:
+
+1. Open **Settings → Library**.
+2. Tap **Rescan MediaStore**.
+3. Wait for the progress banner to finish—new tracks will appear in **Songs** and **Folders** right away.
+
+## Avoiding Unwanted Audio Files
+
+Android ignores directories that contain an empty file named `.nomedia`. If your `Music/` folder is clean, avoid placing `.nomedia` inside it. Conversely, if you store WhatsApp voice notes, game sound effects, or ringtones on your phone and don't want them appearing in Mp:
+
+- Place a `.nomedia` file in that non-music directory, or
+- Enable **Minimum Track Duration** in **Settings → Library** (for example, `30 seconds`) to filter out short notification clips automatically.
+
+:::tip[Refreshing Modified Tags]
+If you edit ID3 tags or embed cover art on your phone using a tag editor, run **Rescan MediaStore** inside Mp so Room updates the cached title, artist, and album art URI.
+:::

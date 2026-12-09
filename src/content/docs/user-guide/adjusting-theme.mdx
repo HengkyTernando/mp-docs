@@ -1,0 +1,29 @@
+---
+title: Adjusting Theme
+description: Customize dynamic album-art colors, Haze glassmorphism blur, and dark Material 3 surfaces.
+---
+
+Mp is built around a dark Material Design 3 interface designed for comfortable night listening and OLED contrast. You can tailor its visual accents and blur effects under **Settings → Appearance**.
+
+## Appearance Options
+
+| Setting | Options | Best For |
+| --- | --- | --- |
+| **Dynamic Artwork Colors** | On / Off | Blending Now Playing buttons and sliders with the active album cover |
+| **Default Accent** | Cyan (`#22d3ee`) or System Material You | Consistent accent color when a track lacks embedded cover art |
+| **Glassmorphism (Haze Blur)** | Standard / Reduced / Off | Balancing translucent Mini-Player depth against GPU/battery use |
+| **Surface Contrast** | Slate Dark (`#0d1117`) / Elevated Cards | High-readability text on both LCD and OLED panels |
+
+## Tuning Performance on Older Devices
+
+Real-time Compose blur (`Haze`) looks great behind scrolling song lists and the Mini-Player, but older mid-range GPUs can drop frames when scrolling rapidly over large album grids.
+
+If you notice scrolling stutter or higher battery drain:
+
+1. Open **Settings → Appearance**.
+2. Switch **Glassmorphism (Haze Blur)** from **Standard** to **Reduced** or **Off**.
+3. Mp automatically falls back to crisp opaque `--bg-surface` (`#161b22`) Material 3 cards with subtle 1px borders—preserving full contrast with zero blur overhead.
+
+:::tip[Dynamic Colors Without Artwork]
+Tracks without embedded cover art fall back cleanly to Mp's signature cyan-blue accent so controls never look washed out.
+:::

@@ -1,0 +1,43 @@
+---
+title: FAQ & Troubleshooting
+description: Answers to common questions and fixes for missing songs, playback stops, and permission issues.
+---
+
+Find quick solutions for common library, playback, and Android OS behavior issues.
+
+## Library & Missing Songs
+
+### Why don't newly copied songs show up?
+
+Android's system media indexer may not have scanned the new folder yet.
+
+- Open **Settings → Library → Rescan MediaStore**.
+- Make sure the folder does not contain a `.nomedia` file.
+- Verify the file extension is supported (see [Supported Audio Formats](/features/supported-audio-formats/)).
+
+### Why is album art blurry or outdated?
+
+Android caches album artwork thumbnails by `albumId`. If you replaced a track's embedded cover art with a higher-resolution image:
+
+1. Run **Rescan MediaStore** in Mp.
+2. Clear Mp's **App Cache** (not App Data) in **Android Settings → Apps → Mp → Storage & cache → Clear cache**.
+
+## Playback & Background Behavior
+
+### Playback stops when the screen turns off
+
+Aggressive OEM battery managers (Xiaomi MIUI/HyperOS, Samsung One UI, Oppo ColorOS, Vivo FuntouchOS) sometimes kill foreground media services after several minutes.
+
+1. Open **Android Settings → Apps → Mp → Battery**.
+2. Set battery usage to **Unrestricted** (or disable "Put app to sleep").
+3. Lock Mp in your recent apps switcher if your OEM supports app pinning.
+
+### Bluetooth or lock-screen controls don't respond
+
+Check that **Notification** permission (Android 13+) isn't blocking media controls, and confirm another audio app hasn't claimed exclusive media button focus. Reconnecting the Bluetooth headset or pausing/resuming once restores `MediaSession` focus.
+
+## Permissions
+
+### I denied storage permission on first launch
+
+Open **Android Settings → Apps → Mp → Permissions → Music and audio** (or **Files and media** on Android 8–12) and choose **Allow**. Reopen Mp and your library will scan immediately.
