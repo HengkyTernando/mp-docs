@@ -13,41 +13,53 @@
 @import '@fontsource/jetbrains-mono/600.css';
 
 /* ==========================================================================
-   Dark Google Material 3 + Cyan-Blue Design Tokens
+   Linear Design Tokens — Monochrome Precision + Restrained Indigo Accent
    ========================================================================== */
 :root,
 :root[data-theme='dark'] {
-	/* Brand & Surface Tokens */
-	--bg-base: #0d1117;
-	--bg-surface: #161b22;
-	--bg-elevated: #1c2128;
-	--border-subtle: #30363d;
-	--text-primary: #e6edf3;
-	--text-secondary: #8b949e;
-	--text-muted: #6e7681;
-	--accent: #22d3ee;
-	--accent-hover: #06b6d4;
-	--accent-soft: #164e63;
-	--accent-glow: rgba(34, 211, 238, 0.15);
-	--success: #34d399;
-	--warning: #fbbf24;
-	--danger: #f87171;
+	/* Backgrounds */
+	--bg-base: #08090a;
+	--bg-surface: #0f1011;
+	--bg-elevated: #16171a;
+	--bg-overlay: #1c1d21;
 
-	/* Typography Tokens */
-	--font-heading: 'Google Sans', 'Product Sans', 'Inter', system-ui, -apple-system, sans-serif;
+	/* Borders */
+	--border-subtle: #1f2023;
+	--border-strong: #2a2b2f;
+
+	/* Text */
+	--text-primary: #f7f8f8;
+	--text-secondary: #b4bcd0;
+	--text-muted: #62666d;
+	--text-disabled: #3c3f44;
+
+	/* Accent — used sparingly (<2% of pixels) */
+	--accent: #5e6ad2;
+	--accent-hover: #6e79dd;
+	--accent-soft: #1e1f3a;
+	--accent-glow: rgba(94, 106, 210, 0.12);
+
+	/* Semantic */
+	--success: #4cb782;
+	--warning: #f2c94c;
+	--danger: #eb5757;
+
+	/* Typography */
+	--font-heading: 'Inter Display', 'Inter', system-ui, -apple-system, sans-serif;
 	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-	--font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-	/* Starlight Theme Overrides */
+	/* Starlight Core Overrides */
 	--sl-font: var(--font-sans);
 	--sl-font-mono: var(--font-mono);
-	--sl-content-width: 900px;
-	--sl-sidebar-width: 280px;
+	--sl-nav-height: 3.5rem;
+	--sl-content-width: 780px;
+	--sl-sidebar-width: 240px;
 
 	--sl-color-bg: var(--bg-base);
-	--sl-color-bg-nav: rgba(13, 17, 23, 0.8);
+	--sl-color-bg-nav: rgba(8, 9, 10, 0.85);
 	--sl-color-bg-sidebar: var(--bg-surface);
-	--sl-color-bg-inline-code: var(--bg-surface);
+	--sl-color-bg-inline-code: var(--bg-elevated);
 	--sl-color-bg-accent: var(--accent);
 
 	--sl-color-hairline-light: var(--border-subtle);
@@ -56,46 +68,138 @@
 
 	--sl-color-white: var(--text-primary);
 	--sl-color-gray-1: var(--text-primary);
-	--sl-color-gray-2: #c9d1d9;
-	--sl-color-gray-3: var(--text-secondary);
-	--sl-color-gray-4: var(--text-secondary);
+	--sl-color-gray-2: var(--text-secondary);
+	--sl-color-gray-3: var(--text-muted);
+	--sl-color-gray-4: var(--text-muted);
 	--sl-color-gray-5: var(--border-subtle);
 	--sl-color-gray-6: var(--bg-surface);
 	--sl-color-gray-7: var(--bg-elevated);
 	--sl-color-black: var(--bg-base);
 
 	--sl-color-accent-low: var(--accent-soft);
-	--sl-color-accent: var(--accent-hover);
-	--sl-color-accent-high: var(--accent);
-	--sl-color-text-accent: var(--accent);
-	--sl-color-text-invert: var(--bg-base);
+	--sl-color-accent: var(--accent);
+	--sl-color-accent-high: var(--text-primary);
+	--sl-color-text-accent: var(--text-primary);
+	--sl-color-text-invert: #ffffff;
 }
 
 /* ==========================================================================
-   Base Typography & Accessibility Focus Ring
+   Base, Selection, Scrollbar, & Focus Ring
    ========================================================================== */
 html {
 	background-color: var(--bg-base);
-	color: var(--text-primary);
+	color: var(--text-secondary);
 	color-scheme: dark;
+	scrollbar-width: thin;
+	scrollbar-color: var(--border-strong) transparent;
 }
 
 body {
 	font-family: var(--font-sans);
+	font-size: 15px;
+	line-height: 1.6;
 	background-color: var(--bg-base);
+	color: var(--text-secondary);
+}
+
+::selection {
+	background-color: rgba(94, 106, 210, 0.3);
 	color: var(--text-primary);
 }
 
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--border-strong);
+	border-radius: 999px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent) !important;
+	outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   Typography — Tight Headings, Recessed Secondary Prose
+   ========================================================================== */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6,
-.site-title,
-.mp-heading {
+.site-title {
 	font-family: var(--font-heading);
-	letter-spacing: -0.015em;
+	color: var(--text-primary);
+}
+
+.sl-markdown-content {
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--text-secondary);
+}
+
+.sl-markdown-content h1,
+.content-panel h1#_top {
+	font-size: 2.25rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	color: var(--text-primary);
+}
+
+.sl-markdown-content h2 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	color: var(--text-primary);
+	margin-top: 32px;
+	margin-bottom: 12px;
+}
+
+.sl-markdown-content h3 {
+	font-size: 1.125rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	color: var(--text-primary);
+	margin-top: 24px;
+}
+
+.sl-markdown-content h4 {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+	color: var(--text-secondary);
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.sl-markdown-content p {
+	margin-block: 16px;
+}
+
+.sl-markdown-content strong {
+	color: var(--text-primary);
+	font-weight: 600;
+}
+
+.sl-markdown-content hr {
+	border: 0;
+	border-top: 1px solid var(--border-subtle);
+	margin: 32px 0;
 }
 
 code,
@@ -105,49 +209,67 @@ pre {
 	font-family: var(--font-mono);
 }
 
-:focus-visible {
-	outline: 2px solid var(--accent) !important;
-	outline-offset: 2px !important;
-}
-
-/* Links in prose: cyan accent, underline on hover only */
+/* Prose Links: primary text with subtle underline, accent underline on hover */
 .sl-markdown-content a:not(.mp-btn):not(.mp-card-link) {
-	color: var(--accent);
-	text-decoration: none;
-	transition: color 150ms ease, text-decoration-color 150ms ease;
+	color: var(--text-primary);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	text-decoration-color: var(--border-strong);
+	transition: text-decoration-color 100ms ease, color 100ms ease;
 }
 
 .sl-markdown-content a:not(.mp-btn):not(.mp-card-link):hover {
-	color: var(--accent-hover);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	color: var(--text-primary);
+	text-decoration-color: var(--accent);
 }
 
 /* ==========================================================================
-   Sticky Translucent Top Header & Navigation
+   Sticky Top Header (56px, rgba(8,9,10,0.85) + 12px blur)
    ========================================================================== */
 header.header {
-	background-color: rgba(13, 17, 23, 0.8) !important;
+	height: 56px !important;
+	background-color: rgba(8, 9, 10, 0.85) !important;
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
 	border-bottom: 1px solid var(--border-subtle) !important;
 }
 
 /* ==========================================================================
-   Sidebar Navigation (280px, Material 3 surface + cyan active bar)
+   Sidebar Navigation (240px, Dense Monochrome + Single Indigo Active Bar)
    ========================================================================== */
 nav.sidebar .sidebar-pane {
 	background-color: var(--bg-surface);
 	border-inline-end: 1px solid var(--border-subtle);
 }
 
+nav.sidebar .top-level > li + li {
+	margin-top: 24px;
+}
+
+nav.sidebar .top-level > li > details > summary {
+	padding-block: 4px;
+	padding-inline: 10px;
+}
+
+nav.sidebar .top-level > li > details > summary .large,
+nav.sidebar .group-label .large {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+	font-weight: 600;
+}
+
 nav.sidebar .sidebar-content a {
-	border-radius: 0 8px 8px 0;
-	border-inline-start: 3px solid transparent;
-	padding-block: 0.4rem;
-	padding-inline: 0.75rem;
-	color: var(--text-secondary);
-	transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+	border-radius: 4px;
+	border-inline-start: 2px solid transparent;
+	padding: 6px 10px;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--text-muted);
+	transition: none;
 }
 
 nav.sidebar .sidebar-content a:hover {
@@ -158,9 +280,9 @@ nav.sidebar .sidebar-content a:hover {
 nav.sidebar .sidebar-content a[aria-current='page'],
 nav.sidebar .sidebar-content a[aria-current='page']:hover {
 	background-color: var(--accent-soft);
-	border-inline-start: 3px solid var(--accent);
-	color: var(--accent);
-	font-weight: 600;
+	border-inline-start: 2px solid var(--accent);
+	color: var(--text-primary);
+	font-weight: 500;
 }
 
 /* Mobile drawer surface */
@@ -169,12 +291,29 @@ starlight-menu-button + #starlight__sidebar {
 }
 
 /* ==========================================================================
-   Right Table of Contents (Desktop)
+   Right Table of Contents (Desktop) — Monochrome, No Accent
    ========================================================================== */
+.right-sidebar-panel h2 {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+	font-weight: 600;
+}
+
+starlight-toc nav ul,
+.right-sidebar nav ul {
+	border-inline-start: 1px solid var(--border-strong);
+}
+
 starlight-toc nav a,
 .right-sidebar a {
-	color: var(--text-secondary);
-	transition: color 150ms ease, background-color 150ms ease;
+	font-size: 12px;
+	color: var(--text-muted);
+	border-inline-start: 1px solid transparent;
+	margin-inline-start: -1px;
+	padding-block: 3px;
+	transition: color 100ms ease, border-color 100ms ease;
 }
 
 starlight-toc nav a:hover,
@@ -183,103 +322,155 @@ starlight-toc nav a:hover,
 }
 
 starlight-toc nav a[aria-current='true'] {
-	color: var(--accent);
-	font-weight: 600;
+	color: var(--text-primary);
+	border-inline-start-color: var(--text-primary);
+	font-weight: 500;
 }
 
 /* ==========================================================================
-   Buttons (Primary & Secondary)
+   Pagefind Search Trigger & Modal
+   ========================================================================== */
+site-search button[data-open-modal] {
+	background-color: var(--bg-elevated) !important;
+	border: 1px solid var(--border-subtle) !important;
+	border-radius: 6px !important;
+	color: var(--text-muted) !important;
+	padding: 6px 12px !important;
+	height: 32px !important;
+	font-size: 13px !important;
+	transition: border-color 120ms ease, color 120ms ease !important;
+}
+
+site-search button[data-open-modal]:hover {
+	border-color: var(--border-strong) !important;
+	color: var(--text-primary) !important;
+}
+
+site-search button[data-open-modal] kbd {
+	background-color: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 4px;
+	color: var(--text-muted);
+}
+
+site-search dialog {
+	background-color: var(--bg-surface) !important;
+	border: 1px solid var(--border-strong) !important;
+	border-radius: 8px !important;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+site-search .pagefind-ui__result-link {
+	color: var(--text-primary) !important;
+}
+
+site-search .pagefind-ui__result-link:hover,
+site-search mark {
+	background-color: var(--accent-soft) !important;
+	color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   Buttons (Primary Indigo & Secondary Monochrome)
    ========================================================================== */
 .mp-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5rem;
-	border-radius: 8px;
-	padding: 0.65rem 1.25rem;
-	font-size: 0.95rem;
-	font-weight: 600;
+	gap: 0.45rem;
+	border-radius: 6px;
+	padding: 8px 16px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
 	text-decoration: none !important;
+	box-shadow: none;
 	cursor: pointer;
-	transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .mp-btn-primary {
 	background-color: var(--accent);
-	color: var(--bg-base) !important;
+	color: #ffffff !important;
 	border: 1px solid var(--accent);
 }
 
 .mp-btn-primary:hover {
 	background-color: var(--accent-hover);
 	border-color: var(--accent-hover);
-	color: var(--bg-base) !important;
+	color: #ffffff !important;
 }
 
 .mp-btn-secondary {
-	background-color: transparent;
+	background-color: var(--bg-elevated);
 	color: var(--text-primary) !important;
-	border: 1px solid var(--border-subtle);
+	border: 1px solid var(--border-strong);
 }
 
 .mp-btn-secondary:hover {
-	background-color: var(--bg-elevated);
+	background-color: var(--bg-overlay);
 	border-color: var(--accent);
 	color: var(--text-primary) !important;
 }
 
 /* ==========================================================================
-   Cards, Callouts, Code Blocks & Tables
+   Cards, Callouts, Code Blocks, Tables, Pagination, & Images
    ========================================================================== */
 .mp-card {
 	background-color: var(--bg-surface);
 	border: 1px solid var(--border-subtle);
-	border-radius: 12px;
-	padding: 1.25rem;
-	transition: background-color 150ms ease, border-color 150ms ease;
+	border-radius: 8px;
+	padding: 20px;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .mp-card:hover {
 	background-color: var(--bg-elevated);
-	border-color: var(--accent);
+	border-color: var(--border-strong);
 }
 
-/* Starlight Callouts (Aside) */
+/* Callouts: restrained 6% tint + 2px left border */
 .starlight-aside {
-	border-radius: 12px;
-	background-color: var(--bg-surface);
+	border-radius: 6px;
 	border: 1px solid var(--border-subtle);
-	border-inline-start-width: 4px;
+	border-inline-start-width: 2px;
+	box-shadow: none;
+	padding: 14px 16px;
 }
 
 .starlight-aside--note {
+	background-color: rgba(94, 106, 210, 0.06);
 	border-inline-start-color: var(--accent);
-	--sl-color-asides-text-accent: var(--accent);
+	--sl-color-asides-text-accent: var(--text-primary);
 }
 
 .starlight-aside--tip {
+	background-color: rgba(76, 183, 130, 0.06);
 	border-inline-start-color: var(--success);
 	--sl-color-asides-text-accent: var(--success);
 }
 
 .starlight-aside--caution {
+	background-color: rgba(242, 201, 76, 0.06);
 	border-inline-start-color: var(--warning);
 	--sl-color-asides-text-accent: var(--warning);
 }
 
 .starlight-aside--danger {
+	background-color: rgba(235, 87, 87, 0.06);
 	border-inline-start-color: var(--danger);
 	--sl-color-asides-text-accent: var(--danger);
 }
 
 /* Inline code & Expressive Code blocks */
 .sl-markdown-content :not(pre) > code {
-	background-color: var(--bg-surface);
+	background-color: var(--bg-elevated);
 	border: 1px solid var(--border-subtle);
-	border-radius: 6px;
-	padding: 0.15rem 0.4rem;
-	color: var(--accent);
-	font-size: 0.875em;
+	border-radius: 4px;
+	padding: 2px 5px;
+	color: var(--text-primary);
+	font-size: 0.85em;
 }
 
 .expressive-code .frame {
@@ -288,15 +479,27 @@ starlight-toc nav a[aria-current='true'] {
 	box-shadow: none !important;
 }
 
+.expressive-code pre {
+	font-size: 13px !important;
+}
+
+/* Images & screenshots */
+.sl-markdown-content img {
+	border: 1px solid var(--border-subtle);
+	border-radius: 6px;
+	box-shadow: none;
+}
+
 /* Tables */
 .sl-markdown-content table {
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
 	border: 1px solid var(--border-subtle);
-	border-radius: 12px;
+	border-radius: 8px;
 	overflow: hidden;
 	background-color: var(--bg-surface);
+	font-size: 14px;
 }
 
 .sl-markdown-content th {
@@ -304,12 +507,13 @@ starlight-toc nav a[aria-current='true'] {
 	color: var(--text-primary);
 	font-family: var(--font-heading);
 	font-weight: 600;
+	font-size: 13px;
 	border-bottom: 1px solid var(--border-subtle);
 }
 
 .sl-markdown-content td,
 .sl-markdown-content th {
-	padding: 0.75rem 1rem;
+	padding: 10px 14px;
 	border-inline-end: 1px solid var(--border-subtle);
 }
 
@@ -321,18 +525,18 @@ starlight-toc nav a[aria-current='true'] {
 	border-top: 1px solid var(--border-subtle);
 }
 
-/* Pagination links */
+/* Pagination links (Previous / Next) */
 .pagination-links a {
 	background-color: var(--bg-surface);
 	border: 1px solid var(--border-subtle);
-	border-radius: 12px;
+	border-radius: 8px;
 	box-shadow: none;
-	transition: background-color 150ms ease, border-color 150ms ease;
+	transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .pagination-links a:hover {
 	background-color: var(--bg-elevated);
-	border-color: var(--accent);
+	border-color: var(--border-strong);
 }
 
 /* Mermaid Diagrams */
@@ -342,31 +546,15 @@ starlight-toc nav a[aria-current='true'] {
 	justify-content: center;
 	background-color: var(--bg-surface);
 	border: 1px solid var(--border-subtle);
-	border-radius: 12px;
-	padding: 1.5rem 1rem;
-	margin-block: 1.5rem;
+	border-radius: 8px;
+	padding: 20px 16px;
+	margin-block: 24px;
 	overflow-x: auto;
 }
 
 /* ==========================================================================
-   Hero Glow Animation (respects prefers-reduced-motion)
+   Reduced Motion Preference
    ========================================================================== */
-@keyframes heroGlowPulse {
-	0%,
-	100% {
-		opacity: 0.75;
-		transform: translate(-50%, 0) scale(1);
-	}
-	50% {
-		opacity: 1;
-		transform: translate(-50%, 0) scale(1.06);
-	}
-}
-
-.mp-hero-glow {
-	animation: heroGlowPulse 7s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
