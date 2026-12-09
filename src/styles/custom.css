@@ -365,8 +365,12 @@ site-search button[data-open-modal] kbd kbd {
 }
 
 /* Collapse Starlight's empty splash hero wrapper when custom LandingHero is used */
-main > .content-panel:first-child:has(.hero) {
+.sl-container > .hero:has(h1:empty) {
 	display: none;
+}
+
+.content-panel:has(.mp-hero) {
+	padding-top: 0;
 }
 
 site-search dialog {
