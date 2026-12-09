@@ -1,0 +1,78 @@
+---
+title: Module Structure
+description: Directory layout and package responsibilities across data, domain, presentation, media, and di.
+---
+
+Mp organizes source files by Clean Architecture feature and responsibility under the root application package so contributors can locate screens, use cases, and Media3 hooks predictably.
+
+## Package Tree
+
+```text
+app/src/main/java/com/hengky/mp/
+├── MpApplication.kt
+├── data/
+│   ├── local/
+│   │   ├── MpDatabase.kt
+│   │   ├── dao/
+│   │   │   ├── PlaylistDao.kt
+│   │   │   └── SongDao.kt
+│   │   └── entity/
+│   │       ├── PlaylistEntity.kt
+│   │       ├── PlaylistTrackCrossRef.kt
+│   │       └── SongEntity.kt
+│   ├── mapper/
+│   │   └── MusicMapper.kt
+│   ├── mediastore/
+│   │   └── MediaStoreAudioSource.kt
+│   └── repository/
+│       ├── MusicRepositoryImpl.kt
+│       └── PlaylistRepositoryImpl.kt
+├── domain/
+│   ├── model/
+│   │   ├── Album.kt
+│   │   ├── Artist.kt
+│   │   ├── Playlist.kt
+│   │   └── Song.kt
+│   ├── repository/
+│   │   ├── MusicRepository.kt
+│   │   └── PlaylistRepository.kt
+│   └── usecase/
+│       ├── GetSongsUseCase.kt
+│       ├── ManagePlaylistUseCase.kt
+│       ├── PlayTrackUseCase.kt
+│       └── ScanLibraryUseCase.kt
+├── media/
+│   ├── PlaybackController.kt
+│   ├── PlaybackService.kt
+│   └── AudioSinkFactory.kt
+├── presentation/
+│   ├── navigation/
+│   │   └── MpNavGraph.kt
+│   ├── theme/
+│   │   ├── Color.kt
+│   │   ├── Theme.kt
+│   │   └── DynamicPaletteExtractor.kt
+│   ├── library/
+│   │   ├── LibraryScreen.kt
+│   │   └── LibraryViewModel.kt
+│   ├── player/
+│   │   ├── NowPlayingSheet.kt
+│   │   ├── MiniPlayer.kt
+│   │   └── PlayerViewModel.kt
+│   └── playlists/
+│       ├── PlaylistsScreen.kt
+│       └── PlaylistsViewModel.kt
+└── di/
+    ├── DataModule.kt
+    ├── DomainModule.kt
+    ├── MediaModule.kt
+    └── PresentationModule.kt
+```
+
+## Boundary Guidelines
+
+- **`data/`**: Owns Room schema migrations, `MediaStore` projections, and DTO-to-domain mapping. Never leaked directly to Compose UI.
+- **`domain/`**: Defines pure Kotlin models and `UseCase` classes. Keep business rules (such as sort orders or duplicate playlist guards) here.
+- **`media/`**: Isolates `MediaSessionService`, `ExoPlayer`, and `MediaController` lifecycle management so ViewModels never hold direct `ExoPlayer` references.
+- **`presentation/`**: Contains Material 3 Compose UI, Haze surfaces, navigation routes, and state-holding ViewModels.
+- **`di/`**: Aggregates all Koin modules loaded in `MpApplication`.

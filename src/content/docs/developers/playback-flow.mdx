@@ -1,0 +1,41 @@
+---
+title: Playback Flow
+description: End-to-end sequence from a user tap in Compose UI through MediaController, PlaybackService, ExoPlayer, and AudioSink.
+---
+
+Mp separates UI playback controls from the audio engine using Jetpack Media3's client-service split. When a user taps a song, the UI issues an intent through `MediaController` to `PlaybackService`, which drives `ExoPlayer` and `DefaultAudioSink` in the background.
+
+## Sequence Diagram
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as User (Tap)
+  participant UI as Compose UI
+  participant VM as PlayerViewModel
+  participant MC as MediaController
+  participant PS as PlaybackService
+  participant Exo as ExoPlayer
+  participant Sink as DefaultAudioSink
+  participant Spk as Speaker / DAC
+
+  User->>UI: Tap track row
+  UI->>VM: onTrackSelected(song, queue)
+  VM->>MC: setMediaItems(items, index, 0) & prepare() & play()
+  MC->>PS: MediaSession IPC command
+  PS->>Exo: Prepare & start playback
+  Exo->>Sink: Decode PCM frames (float output)
+  Sink->>Spk: Route audio to speaker / Bluetooth / USB DAC
+  Exo-->>PS: Player.Listener state updates
+  PS-->>MC: Broadcast MediaMetadata & playback state
+  MC-->>VM: Update StateFlow<PlayerUiState>
+  VM-->>UI: Recompose Mini-Player & Now Playing
+```
+
+## Step-by-Step Breakdown
+
+1. **User Tap → ViewModel**: `LibraryScreen` or `NowPlayingSheet` dispatches a track selection event to `PlayerViewModel`.
+2. **ViewModel → MediaController**: The ViewModel maps domain `Song` objects into Media3 `MediaItem` instances (with `MediaMetadata` artwork URI, title, and artist) and sends them to `PlaybackController` (`MediaController`).
+3. **MediaController → PlaybackService**: `MediaController` communicates with `PlaybackService` (`MediaSessionService`), promoting it to an Android foreground service with a persistent media notification.
+4. **ExoPlayer → DefaultAudioSink → Speaker**: `ExoPlayer` decodes the local file URI (`content://media/external/audio/media/<id>`) and passes float PCM samples through `DefaultAudioSink` (`enableFloatOutput = true`) to the device speaker, wired jack, or Bluetooth codec.
+5. **Reactive Feedback Loop**: `Player.Listener` emits position, buffering, and track-change events back through `MediaController` into `StateFlow` so Compose updates progress bars and Dynamic Palette accents smoothly.

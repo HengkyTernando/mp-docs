@@ -1,0 +1,34 @@
+---
+title: Architecture Overview
+description: Clean Architecture + MVVM design, unidirectional data flow, and layer responsibilities in Mp.
+---
+
+Mp follows **Clean Architecture** paired with **MVVM (Model-View-ViewModel)** and **Unidirectional Data Flow (UDF)**. Business rules and audio domain models remain completely independent of Android framework APIs, while Jetpack Compose UI observes immutable `StateFlow` snapshots.
+
+## High-Level Data Flow
+
+```mermaid
+graph LR
+  UI[Jetpack Compose UI] --> VM[ViewModel]
+  VM --> UC[Use Cases]
+  UC --> Repo[Repository]
+  Repo --> MS[(MediaStore)]
+```
+
+Events travel downward as user intents (`PlayTrack`, `ToggleShuffle`, `CreatePlaylist`), while reactive `Flow` streams bubble state upward from Room and `MediaStore` into Compose screens.
+
+## Layer Responsibilities
+
+| Layer | Package | Responsibilities | Depends On |
+| --- | --- | --- | --- |
+| **Presentation** | `presentation/` | Jetpack Compose screens, reusable UI components, `ViewModel` state holders, UI models (`@Immutable`) | `domain/` |
+| **Domain** | `domain/` | Pure Kotlin entities (`Song`, `Album`, `Playlist`), repository interfaces, single-purpose `UseCase` classes | None (pure Kotlin) |
+| **Data** | `data/` | `MediaStore` `ContentResolver` data sources, Room database entities/DAOs, repository implementations, mappers | `domain/` |
+| **Media** | `media/` | Media3 `MediaSessionService`, `ExoPlayer` + `DefaultAudioSink` setup, `MediaController` wrapper | `domain/` |
+| **DI** | `di/` | Koin 4.0.0 module definitions wiring data sources, repositories, use cases, playback, and ViewModels | All layers |
+
+## Key Architectural Rules
+
+1. **The Dependency Rule**: `domain/` never imports `android.*`, `androidx.*`, or Room annotations. This keeps use cases trivial to unit test on the JVM without Robolectric.
+2. **Single Source of Truth for Playback**: `PlaybackService` owns the `ExoPlayer` instance; ViewModels communicate with it strictly through `MediaController` so UI rotation or process recreation never interrupts audio.
+3. **Immutable UI State**: ViewModels expose `StateFlow<UiState>` via `.stateIn(...)` so Compose skips unnecessary recompositions when scrolling large lists.

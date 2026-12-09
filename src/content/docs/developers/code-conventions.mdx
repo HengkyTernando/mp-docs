@@ -1,0 +1,36 @@
+---
+title: Code Conventions
+description: Kotlin formatting, KtLint rules, Jetpack Compose patterns, and coroutine standards for Mp.
+---
+
+Consistent code style keeps Mp readable across UI, domain, and Media3 service layers. All pull requests are expected to follow official Kotlin conventions enforced by **KtLint**.
+
+## Kotlin & Formatting
+
+- Follow the official [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) with 4-space indentation and 100–120 character line limits.
+- Run `./gradlew ktlintCheck` locally (and `./gradlew ktlintFormat` to auto-fix whitespace or import ordering).
+- Prefer `sealed interface` for UI events and screen states, and `data class` with `@Immutable` for Compose state snapshots.
+
+## Jetpack Compose Patterns
+
+- **Stateless Screens**: Split route composables (holding `koinViewModel()` and `collectAsStateWithLifecycle()`) from stateless screen composables so `@Preview` functions render without Koin or Android context.
+- **Modifier First**: Every public UI composable accepts `modifier: Modifier = Modifier` as its first optional parameter.
+- **Stable Keys in Lists**: Always pass `key = { it.id }` to `LazyColumn` and `LazyVerticalGrid` items so list scrolling and reordering stay smooth.
+
+```kotlin
+@Composable
+fun SongRow(
+    song: SongUiModel,
+    isPlaying: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Material 3 list item implementation
+}
+```
+
+## Coroutines & Error Handling
+
+- **Never hardcode `Dispatchers.IO` inside repositories**—inject a `CoroutineDispatcher` (or dispatcher provider) via Koin so unit tests can substitute `StandardTestDispatcher`.
+- Wrap `MediaStore` and Room writes in structured `Result` or domain error types rather than swallowing exceptions silently.
+- Avoid `GlobalScope`; scope background work to `viewModelScope` or `PlaybackService`'s lifecycle `CoroutineScope`.

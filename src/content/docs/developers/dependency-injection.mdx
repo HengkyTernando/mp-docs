@@ -1,0 +1,60 @@
+---
+title: Dependency Injection (Koin)
+description: How Mp wires data, domain, media, and presentation dependencies with Koin 4.0.0.
+---
+
+Mp uses **Koin 4.0.0** for lightweight, compile-safe-friendly Kotlin dependency injection without annotation-processing build overhead. Dependencies are partitioned by architectural layer and initialized once in `MpApplication`.
+
+## Module Organization
+
+Each layer exposes its own Koin module inside `di/`:
+
+- **`dataModule`**: Provides `MpDatabase` (Room), DAOs (`SongDao`, `PlaylistDao`), `MediaStoreAudioSource`, and repository implementations (`MusicRepository`, `PlaylistRepository`).
+- **`domainModule`**: Provides `factory` bindings for use cases (`GetSongsUseCase`, `ScanLibraryUseCase`, `PlayTrackUseCase`, `ManagePlaylistUseCase`).
+- **`mediaModule`**: Provides `AudioAttributes`, `DefaultAudioSink`, `ExoPlayer`, and the singleton `PlaybackController` wrapping Media3's `MediaController`.
+- **`presentationModule`**: Declares `viewModelOf(::LibraryViewModel)`, `viewModelOf(::PlayerViewModel)`, and `viewModelOf(::PlaylistsViewModel)`.
+
+## Application Initialization
+
+```kotlin
+class MpApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidLogger(Level.ERROR)
+            androidContext(this@MpApplication)
+            modules(
+                dataModule,
+                domainModule,
+                mediaModule,
+                presentationModule,
+            )
+        }
+    }
+}
+```
+
+## Injecting in Jetpack Compose
+
+Screens retrieve ViewModels directly inside `MpNavGraph` using `koinViewModel()`:
+
+```kotlin
+@Composable
+fun LibraryRoute(
+    onOpenNowPlaying: () -> Unit,
+    viewModel: LibraryViewModel = koinViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LibraryScreen(
+        state = uiState,
+        onTrackClick = { song ->
+            viewModel.playSong(song)
+            onOpenNowPlaying()
+        },
+    )
+}
+```
+
+:::tip[Verifying the Dependency Graph]
+Add a JUnit test using Koin's `verify()` API (`koinModule.verify()`) to catch missing bindings in CI before deploying an APK.
+:::
