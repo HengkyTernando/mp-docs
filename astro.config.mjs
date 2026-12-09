@@ -56,10 +56,6 @@ export default defineConfig({
 				src: './src/assets/mp-logo.svg',
 				alt: 'Mp logo',
 			},
-			// TODO: Point editLink to the final docs folder/repository branch if moved
-			editLink: {
-				baseUrl: 'https://github.com/HengkyTernando/Mp/edit/main/docs/',
-			},
 			lastUpdated: true,
 			pagination: true,
 			pagefind: true,
